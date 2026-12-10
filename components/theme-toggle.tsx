@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Icon } from "./ui";
 import { ptBR } from "@/data/locale";
 
 const media = "(prefers-color-scheme: dark)";
@@ -35,5 +34,5 @@ export function ThemeToggle() {
     }
   }
 
-  return <button className="theme-toggle" type="button" aria-label={ptBR.theme} aria-pressed={dark} onClick={toggle}><Icon name="moon" /></button>;
+  return <button className="theme-toggle mono" type="button" aria-pressed={dark} onClick={toggle}>{ptBR.theme}</button>;
 }

@@ -1,7 +1,23 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { ptBR } from "@/data/locale";
 import "./globals.css";
+
+const space = localFont({
+  src: "../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+  weight: "300 700",
+  variable: "--font-space",
+  display: "optional",
+});
+
+const plex = localFont({
+  src: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--font-plex",
+  adjustFontFallback: false,
+  display: "optional",
+});
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const siteUrl = process.env.SITE_URL?.replace(/\/$/, "") ?? (
@@ -33,7 +49,7 @@ const restoreTheme = `try {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={ptBR.lang} suppressHydrationWarning>
+    <html lang={ptBR.lang} className={`${space.variable} ${plex.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: restoreTheme }} /></head>
       <body>{children}</body>
     </html>

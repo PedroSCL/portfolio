@@ -1,8 +1,8 @@
 export const ptBR = {
   lang: "pt-BR",
   openGraphLocale: "pt_BR",
-  title: "Pedro Henrique | Dados, BI e Desenvolvimento",
-  description: "Portfólio de Pedro Henrique da Silva Correia Lima com projetos de engenharia de dados, análise, Business Intelligence e desenvolvimento.",
+  title: "Pedro Henrique Lima | Portfólio de dados",
+  description: "Pedro Henrique da Silva Correia Lima, estudante de Ciência da Computação e estagiário de dados no Banco do Brasil. Experiência com crédito, SQL, Python e BI.",
   navigation: [
     { id: "sobre", title: "Sobre" },
     { id: "competencias", title: "Competências" },
@@ -20,10 +20,8 @@ export const ptBR = {
   skip: "Pular para o conteúdo",
   viewProjects: "Ver projetos",
   downloadResume: "Baixar currículo",
-  resumePending: "Currículo [PREENCHER]",
   code: "Código",
-  codePending: "Código [PREENCHER]",
   demo: "Demo",
   theme: "Modo escuro",
-  contactIntro: "Estou em busca de oportunidades em dados e tecnologia. Você pode falar comigo por e-mail ou pelo LinkedIn.",
+  contactIntro: "Busco oportunidades em engenharia de dados, análise, BI e desenvolvimento.",
 };

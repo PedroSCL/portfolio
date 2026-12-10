@@ -1,119 +1,94 @@
 import Image from "next/image";
-import { Icon, Section, Tags } from "@/components/ui";
+import { ProjectIndex } from "@/components/project-index";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { DataFlow, Section } from "@/components/ui";
 import { ptBR as copy } from "@/data/locale";
 import { profile, skills, timeline } from "@/data/portfolio";
-import { projects, type Project } from "@/data/projects";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
-function ProjectCard({ project }: { project: Project }) {
-  return (
-    <li>
-      <article className="card project-card" id={project.slug}>
-        <p className="eyebrow">{project.category}</p>
-        <h3>{project.title}</h3>
-        <p className="muted project-description">{project.description}</p>
-        <Tags items={project.stack} />
-        <div className="mt-auto flex flex-wrap gap-2 pt-5">
-          {project.codeUrl
-            ? <a className="button" href={project.codeUrl} aria-label={`${copy.code} — ${project.title}`}>{copy.code}</a>
-            : <span className="button pending">{copy.codePending}</span>}
-          {project.demoUrl && <a className="button" href={project.demoUrl} aria-label={`${copy.demo} — ${project.title}`}>{copy.demo}</a>}
-        </div>
-      </article>
-    </li>
-  );
-}
 
 export default function Home() {
   return (
     <>
       <a className="skip-link" href="#conteudo">{copy.skip}</a>
-      <header className="site-header">
-        <div className="shell header-inner">
-          <a className="brand" href="#inicio"><span aria-hidden="true">PH</span>{profile.shortName}</a>
-          <nav aria-label="Navegação principal">
-            <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              {copy.navigation.map(({ id, title }) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}
-            </ul>
-          </nav>
-          <ThemeToggle />
-        </div>
+      <header className="site-header shell">
+        <a className="masthead mono" href="#inicio">PH<span>.</span> Portfólio</a>
+        <nav aria-label="Navegação principal">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            {copy.navigation.map(({ id, title }) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}
+          </ul>
+        </nav>
+        <ThemeToggle />
       </header>
 
       <main id="conteudo" className="shell" tabIndex={-1}>
         <section id="inicio" className="hero" aria-labelledby="nome">
-          <div>
-            <p className="eyebrow">{profile.headline}</p>
-            <h1 id="nome">{profile.shortName} <span>{profile.surname}</span></h1>
-            <p className="hero-intro">{profile.intro}</p>
-            <div className="flex flex-wrap gap-2.5">
-              <a className="button primary" href="#projetos">{copy.viewProjects}</a>
-              <a className="button" href={profile.linkedin}>LinkedIn</a>
-              <a className="button" href={profile.github}>GitHub</a>
-              {profile.resumePath
-                ? <a className="button" href={`${basePath}${profile.resumePath}`} download>{copy.downloadResume}</a>
-                : <span className="button pending">{copy.resumePending}</span>}
+          <div className="hero-copy">
+            <p className="hero-topic mono">{profile.headline}</p>
+            <h1 id="nome">{profile.shortName}<span>{profile.surname}</span></h1>
+            <p className="hero-intro">Estudante de Ciência da Computação e estagiário de dados no Banco do Brasil, com atuação em crédito para pessoa física.</p>
+            <div className="link-row hero-links">
+              <a href="#projetos">{copy.viewProjects}</a>
+              <a href={profile.linkedin}>LinkedIn</a>
+              <a href={profile.github}>GitHub</a>
+              {profile.resumePath && <a href={`${basePath}${profile.resumePath}`} download>{copy.downloadResume}</a>}
             </div>
           </div>
-          {profile.photoPath && (
+          <div className="hero-aside">
             <figure className="portrait">
-              <Image src={`${basePath}${profile.photoPath}`} alt={`Retrato de ${profile.shortName}`} width={640} height={768} preload />
+              <div className="portrait-crop">
+                <Image src={`${basePath}${profile.photoPath}`} alt={`Retrato de ${profile.shortName}`} width={640} height={768} />
+              </div>
             </figure>
-          )}
+            <DataFlow />
+          </div>
         </section>
 
-        <Section id="sobre" title={copy.sections.about}>
-          <div className="about muted">{profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+        <Section id="sobre" number="01" title={copy.sections.about}>
+          <div className="about">{profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         </Section>
 
-        <Section id="competencias" title={copy.sections.skills}>
-          <ul className="skills-grid">
-            {skills.map((skill) => (
-              <li className="card" key={skill.title}>
-                <div className="mb-3 flex items-center gap-2.5">
-                  <span className="skill-icon"><Icon name={skill.icon} /></span>
-                  <h3>{skill.title}</h3>
-                </div>
-                <Tags items={skill.items} />
-              </li>
+        <Section id="competencias" number="02" title={copy.sections.skills}>
+          <dl className="skills">
+            {skills.map(({ title, items }) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd><ul className="mono">{items.map((item) => <li key={item}>{item}</li>)}</ul></dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </Section>
 
-        <Section id="projetos" title={copy.sections.projects}>
-          <ul className="projects-grid">
-            {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
-          </ul>
+        <Section id="projetos" number="03" title={copy.sections.projects}>
+          <ProjectIndex />
         </Section>
 
-        <Section id="trajetoria" title={copy.sections.timeline}>
+        <Section id="trajetoria" number="04" title={copy.sections.timeline}>
           <ol className="timeline">
             {timeline.map((item) => (
               <li key={item.title}>
-                <p className="eyebrow">{item.period}</p>
-                <h3>{item.title}</h3>
-                <p className="detail">{item.detail}</p>
-                <p className="muted">{item.description}</p>
+                <p className="timeline-period mono">{item.period}</p>
+                <div>
+                  <h3>{item.title}</h3>
+                  {"detail" in item && <p className="timeline-detail">{item.detail}</p>}
+                  {"description" in item && <p className="timeline-description">{item.description}</p>}
+                </div>
               </li>
             ))}
           </ol>
         </Section>
 
-        <Section id="contato" title={copy.sections.contact}>
-          <div className="contact">
-            <p className="muted">{copy.contactIntro}</p>
-            <address className="mt-4 flex flex-wrap gap-2.5 not-italic">
-              <a className="button primary" href={`mailto:${profile.email}`}>{profile.email}</a>
-              <a className="button" href={profile.linkedin}>LinkedIn</a>
-              <a className="button" href={profile.github}>GitHub</a>
-            </address>
-          </div>
+        <Section id="contato" number="05" title={copy.sections.contact}>
+          <p>{copy.contactIntro}</p>
+          <address className="link-row mt-4 not-italic">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.linkedin}>LinkedIn</a>
+            <a href={profile.github}>GitHub</a>
+          </address>
         </Section>
       </main>
 
-      <footer className="site-footer"><div className="shell">{profile.name}</div></footer>
+      <footer className="site-footer shell mono">{profile.name}</footer>
     </>
   );
 }

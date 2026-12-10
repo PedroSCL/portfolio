@@ -1,35 +1,31 @@
 import type { ReactNode } from "react";
 
-const icons = {
-  layers: "m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5",
-  database: "M20 6c0 2.2-3.6 4-8 4S4 8.2 4 6s3.6-4 8-4 8 1.8 8 4ZM4 6v12c0 2.2 3.6 4 8 4s8-1.8 8-4V6M4 12c0 2.2 3.6 4 8 4s8-1.8 8-4",
-  chart: "M3 3v18h18M8 16v-4m5 4V8m5 8V5",
-  code: "m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18",
-  tools: "M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-3.2 3.2-3-3L14.7 6.3Z",
-  moon: "M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z",
-};
-
-export function Icon({ name }: { name: keyof typeof icons }) {
+export function Section({ id, number, title, children }: { id: string; number: string; title: string; children: ReactNode }) {
   return (
-    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d={icons[name]} />
-    </svg>
-  );
-}
-
-export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section className="section" id={id} aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`}>{title}</h2>
-      {children}
+    <section className="editorial-section" id={id} aria-labelledby={`${id}-title`}>
+      <header className="section-heading">
+        <span className="section-number" aria-hidden="true">{number}</span>
+        <h2 id={`${id}-title`}>{title}</h2>
+      </header>
+      <div className="section-body">{children}</div>
     </section>
   );
 }
 
-export function Tags({ items }: { items: readonly string[] }) {
+export function DataFlow() {
   return (
-    <ul className="flex flex-wrap gap-2" aria-label="Tecnologias">
-      {items.map((item) => <li className="tag" key={item}>{item}</li>)}
-    </ul>
+    <svg className="data-flow" viewBox="0 0 360 48" role="img" aria-label="Fluxo de dados: fonte, transformação e destino">
+      <g className="flow-track" fill="none" strokeWidth="1.5">
+        <path d="M6 8h165m9 0h166m-5-4 5 4-5 4" />
+        <circle cx="6" cy="8" r="4" />
+        <path d="m176 3 5 5-5 5-5-5Z" />
+        <path d="M350 4h8v8h-8z" />
+      </g>
+      <g fill="currentColor">
+        <text x="1" y="36">Fonte</text>
+        <text x="176" y="36" textAnchor="middle">Transformação</text>
+        <text x="359" y="36" textAnchor="end">Destino</text>
+      </g>
+    </svg>
   );
 }

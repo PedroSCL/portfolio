@@ -15,12 +15,12 @@ Abra [localhost:3000](http://localhost:3000). Use `npm run typecheck` para verif
 
 ## Editar o conteúdo
 
-- Em [data/portfolio.ts](data/portfolio.ts), edite a apresentação, a mensagem principal, os links, as competências e a trajetória. Procure por `[PREENCHER]` para encontrar os campos pendentes.
-- Em [data/projects.ts](data/projects.ts), escreva uma descrição curta para cada projeto e informe os links reais em `codeUrl`. Adicione `demoUrl` somente aos projetos que têm demonstração pública.
+- Em [data/portfolio.ts](data/portfolio.ts), edite a apresentação, os links, as competências e a trajetória. A lista de informações pendentes fica no [TODO.md](TODO.md).
+- Em [data/projects.ts](data/projects.ts), preencha `published` somente para um projeto com repositório público. Informe `codeUrl`, `problem` e `takeaway`. Você pode também informar `year`, `status` e `demoUrl`. Os demais projetos aparecem em uma linha de desenvolvimento.
 - Coloque seu currículo em `public/curriculo.pdf` e defina `resumePath: "/curriculo.pdf"` em `data/portfolio.ts`.
-- Para trocar a foto, substitua `public/pedro.webp` por um WebP de 640 × 768 px. Se mudar as dimensões ou o nome, ajuste também a imagem em `app/page.tsx` e os metadados em `app/layout.tsx`.
+- Para trocar a foto, substitua `public/pedro.webp` por um WebP de 640 × 768 px. O recorte em preto e branco fica em `app/globals.css`. Se mudar as dimensões ou o nome, ajuste também a imagem em `app/page.tsx` e os metadados em `app/layout.tsx`.
 - Os rótulos de interface e metadados em português ficam em [data/locale.ts](data/locale.ts). Para adicionar inglês depois, crie um dicionário e versões traduzidas dos dados, reutilize os componentes em uma rota estática `/en/` e ajuste o idioma do documento e os metadados por rota.
-- As cores de ambos os temas ficam em [app/globals.css](app/globals.css).
+- As cores de ambos os temas ficam em [app/globals.css](app/globals.css). Os arquivos de Space Grotesk e IBM Plex Mono vêm do Fontsource e são servidos localmente por `next/font/local`.
 
 ## Publicar na Vercel
 

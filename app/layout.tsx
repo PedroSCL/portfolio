@@ -2,12 +2,21 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { ptBR } from "@/data/locale";
+import { profile } from "@/data/portfolio";
 import "./globals.css";
 
-const space = localFont({
-  src: "../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
-  weight: "300 700",
-  variable: "--font-space",
+const newsreader = localFont({
+  src: "../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--font-newsreader",
+  adjustFontFallback: "Times New Roman",
+  display: "optional",
+});
+
+const sans = localFont({
+  src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
+  variable: "--font-dm-sans",
   display: "optional",
 });
 
@@ -16,29 +25,40 @@ const plex = localFont({
   weight: "400",
   variable: "--font-plex",
   adjustFontFallback: false,
+  preload: false,
   display: "optional",
 });
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const siteUrl = process.env.SITE_URL?.replace(/\/$/, "") ?? (
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ""
-);
-const socialImage = siteUrl ? `${siteUrl}/pedro.webp` : `${basePath}/pedro.webp`;
+const siteUrl = (process.env.SITE_URL || "https://pedroscl-portfolio.vercel.app").replace(/\/$/, "");
+const title = `Pedro Henrique Lima | ${profile.headline}`;
+const description = `${profile.name}. ${profile.headline}. Experiência com SQL, Python, SAS Guide, ETL e Power BI.`;
+const socialImage = {
+  url: `${siteUrl}/og.png`,
+  width: 1200,
+  height: 630,
+  alt: `${profile.name} — ${profile.headline}`,
+};
 
 export const metadata: Metadata = {
-  title: ptBR.title,
-  description: ptBR.description,
+  title,
+  description,
   icons: { icon: `${basePath}/favicon.svg` },
-  ...(siteUrl && {
-    metadataBase: new URL(siteUrl),
-    alternates: { canonical: `${siteUrl}/` },
-  }),
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: `${siteUrl}/` },
   openGraph: {
     type: "website",
     locale: ptBR.openGraphLocale,
-    title: ptBR.title,
-    description: ptBR.description,
-    ...(siteUrl && { url: `${siteUrl}/`, images: [{ url: socialImage, width: 640, height: 768, alt: "Pedro Henrique" }] }),
+    title,
+    description,
+    url: `${siteUrl}/`,
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
 };
 
@@ -49,7 +69,7 @@ const restoreTheme = `try {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={ptBR.lang} className={`${space.variable} ${plex.variable}`} suppressHydrationWarning>
+    <html lang={ptBR.lang} className={`${newsreader.variable} ${sans.variable} ${plex.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: restoreTheme }} /></head>
       <body>{children}</body>
     </html>

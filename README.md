@@ -17,10 +17,10 @@ Abra [localhost:3000](http://localhost:3000). Use `npm run typecheck` para verif
 
 - Em [data/portfolio.ts](data/portfolio.ts), edite a apresentação, os links, as competências e a trajetória. A lista de informações pendentes fica no [TODO.md](TODO.md).
 - Em [data/projects.ts](data/projects.ts), preencha `published` somente para um projeto com repositório público. Informe `codeUrl`, `problem` e `takeaway`. Você pode também informar `year`, `status` e `demoUrl`. Os demais projetos aparecem em uma linha de desenvolvimento.
-- Coloque seu currículo em `public/curriculo.pdf` e defina `resumePath: "/curriculo.pdf"` em `data/portfolio.ts`.
-- Para trocar a foto, substitua `public/pedro.webp` por um WebP de 640 × 768 px. O recorte em preto e branco fica em `app/globals.css`. Se mudar as dimensões ou o nome, ajuste também a imagem em `app/page.tsx` e os metadados em `app/layout.tsx`.
-- Os rótulos de interface e metadados em português ficam em [data/locale.ts](data/locale.ts). Para adicionar inglês depois, crie um dicionário e versões traduzidas dos dados, reutilize os componentes em uma rota estática `/en/` e ajuste o idioma do documento e os metadados por rota.
-- As cores de ambos os temas ficam em [app/globals.css](app/globals.css). Os arquivos de Space Grotesk e IBM Plex Mono vêm do Fontsource e são servidos localmente por `next/font/local`.
+- Substitua o PDF provisório em `public/curriculo.pdf` pelo currículo revisado para publicação. Os botões já apontam para esse arquivo.
+- O site carrega `public/pedro-retrato.webp`, um recorte otimizado com transparência sobre a cor definida em `app/globals.css`. A foto de origem fica em `public/pedro.webp` e sua máscara em `assets/recorte-pedro.svg`. Para trocar o retrato, atualize o WebP ou ajuste seu caminho e dimensões em `data/portfolio.ts` e `app/page.tsx`.
+- Os rótulos em português ficam em [data/locale.ts](data/locale.ts). Os metadados ficam em `app/layout.tsx` e a imagem de compartilhamento, de 1200 × 630, em `public/og.png`. Para adicionar inglês, crie um dicionário e versões traduzidas dos dados, reutilize os componentes em uma rota estática `/en/` e ajuste o idioma e os metadados por rota.
+- As cores de ambos os temas ficam em [app/globals.css](app/globals.css). Newsreader, DM Sans e IBM Plex Mono vêm do Fontsource e são servidas localmente por `next/font/local`.
 
 ## Publicar na Vercel
 

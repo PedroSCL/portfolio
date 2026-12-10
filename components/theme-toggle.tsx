@@ -23,6 +23,7 @@ function isDark() {
 
 export function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
+  const label = dark ? ptBR.theme.light : ptBR.theme.dark;
 
   function toggle() {
     const theme = isDark() ? "light" : "dark";
@@ -34,5 +35,9 @@ export function ThemeToggle() {
     }
   }
 
-  return <button className="theme-toggle mono" type="button" aria-pressed={dark} onClick={toggle}>{ptBR.theme}</button>;
+  return (
+    <button className="theme-toggle" type="button" aria-label={label} data-dark={dark} onClick={toggle}>
+      {label}
+    </button>
+  );
 }

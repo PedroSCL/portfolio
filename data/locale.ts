@@ -1,13 +1,11 @@
 export const ptBR = {
   lang: "pt-BR",
   openGraphLocale: "pt_BR",
-  title: "Pedro Henrique Lima | Portfólio de dados",
-  description: "Pedro Henrique da Silva Correia Lima, estudante de Ciência da Computação e estagiário de dados no Banco do Brasil. Experiência com crédito, SQL, Python e BI.",
   navigation: [
     { id: "sobre", title: "Sobre" },
     { id: "competencias", title: "Competências" },
+    { id: "trajetoria", title: "Experiência" },
     { id: "projetos", title: "Projetos" },
-    { id: "trajetoria", title: "Trajetória" },
     { id: "contato", title: "Contato" },
   ],
   sections: {
@@ -18,10 +16,10 @@ export const ptBR = {
     contact: "Contato",
   },
   skip: "Pular para o conteúdo",
-  viewProjects: "Ver projetos",
-  downloadResume: "Baixar currículo",
+  downloadResume: "Baixar currículo (PDF)",
+  projectsComingSoon: "Estou preparando os primeiros projetos para publicar no GitHub.",
   code: "Código",
   demo: "Demo",
-  theme: "Modo escuro",
+  theme: { light: "Modo claro", dark: "Modo escuro" },
   contactIntro: "Busco oportunidades em engenharia de dados, análise, BI e desenvolvimento.",
 };

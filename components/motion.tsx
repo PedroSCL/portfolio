@@ -12,12 +12,14 @@ export function Motion() {
       if (preference.matches) return;
       const { gsap } = await import("gsap");
       if (cancelled || preference.matches) return;
-      const word = document.querySelector<HTMLElement>(".hero-word");
+      const word = document.querySelector<SVGSVGElement>(".hero-word");
       const setX = word ? gsap.quickSetter(word, "x", "px") : undefined;
       let frame = 0;
       const updateWord = () => {
         frame = 0;
-        setX?.(-Math.min(window.scrollY * 0.23, 150));
+        if (!word || !setX) return;
+        const room = (word.parentElement?.clientWidth ?? 0) - word.clientWidth;
+        setX(-Math.min(window.scrollY * 0.1, 36, Math.max(0, room)));
       };
       function onScroll() {
         if (!frame && setX) frame = window.requestAnimationFrame(updateWord);
@@ -39,9 +41,11 @@ export function Motion() {
       document.querySelectorAll("[data-enter]").forEach((section) => observer.observe(section));
       updateWord();
       window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
       cleanup = () => {
         observer.disconnect();
         window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
         if (frame) window.cancelAnimationFrame(frame);
         for (const tween of tweens) {
           tween.kill();

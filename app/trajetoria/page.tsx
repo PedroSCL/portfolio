@@ -4,7 +4,7 @@ import { PageIntro, Section } from "@/components/ui";
 import { timeline } from "@/data/portfolio";
 import { pageMetadata } from "@/data/site";
 
-export const metadata = pageMetadata("Trajetória", "Minha trajetória no Banco do Brasil e na Gravia Perfilados, e meu bacharelado em Ciência da Computação pela UCB.", "/trajetoria/");
+export const metadata = pageMetadata("Trajetória", "Minha experiência com dados de crédito no Banco do Brasil e minha formação em Ciência da Computação na UCB.", "/trajetoria/");
 
 export default function TimelinePage() {
   return (

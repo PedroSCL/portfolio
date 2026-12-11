@@ -4,7 +4,7 @@ import { PageIntro, Section } from "@/components/ui";
 import { profile, skills } from "@/data/portfolio";
 import { localPath, pageMetadata } from "@/data/site";
 
-export const metadata = pageMetadata("Sobre mim", "Como trabalho com dados, BI e desenvolvimento. Conheça minhas competências, minha formação e minha atuação com dados de crédito.", "/sobre/");
+export const metadata = pageMetadata("Sobre mim", "Sou bacharel em Ciência da Computação. Conheça minha experiência com dados de crédito e como trabalho com SQL, Python, pipelines ETL e Power BI.", "/sobre/");
 
 export default function AboutPage() {
   return (
@@ -15,18 +15,24 @@ export default function AboutPage() {
           <div className="about-copy">
             <p>Sou bacharel em Ciência da Computação pela Universidade Católica de Brasília.</p>
             {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <p>Também desenvolvo aplicações full stack e projetos de inteligência artificial.</p>
             <a className="text-link" href={localPath("/trajetoria/")}>Ver minha trajetória</a>
           </div>
+          <Portrait />
           <div className="about-side">
             <div className="profile-block"><h3 className="code-label">onde-estou</h3><p>{profile.location}</p></div>
             <div className="profile-block"><h3 className="code-label">online</h3><OnlineLinks /></div>
           </div>
-          <Portrait />
         </div>
       </Section>
-      <Section id="competencias" label="competências" title="Ferramentas que uso">
+      <Section id="competencias" label="competências" title="Competências em dados">
         <dl className="detail-list">
-          {skills.map(({ title, items }) => <div key={title}><dt>{title}</dt><dd>{items.join(" · ")}</dd></div>)}
+          {skills.map((skill) => (
+            <div key={skill.title}>
+              <dt>{skill.title}{"complementary" in skill && <span className="skill-note">Complementar</span>}</dt>
+              <dd>{skill.items.join(" · ")}</dd>
+            </div>
+          ))}
         </dl>
       </Section>
       <ContactCallout />

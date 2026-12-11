@@ -34,7 +34,7 @@ export function Shell({ route, detail, children }: { route: RouteId; detail?: st
                 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={icons[item.id]} />
                 </svg>
-                <span aria-hidden="true">{item.code}</span>
+                <span aria-hidden="true">{item.label}</span>
               </a>
             </li>
           ))}

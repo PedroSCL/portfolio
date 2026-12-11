@@ -4,22 +4,17 @@ import { ProjectIndex } from "@/components/project-index";
 import { Shell } from "@/components/shell";
 import { Section } from "@/components/ui";
 import { profile } from "@/data/portfolio";
-import { isPublished, projects } from "@/data/projects";
+import { publishedProjects } from "@/data/projects";
 import { localPath, pageMetadata } from "@/data/site";
 
-export const metadata = pageMetadata(
-  "Dados, BI e Automação",
-  `${profile.name}, bacharel em Ciência da Computação, com experiência em dados de crédito, SQL, Python e Power BI.`,
-  "/",
-);
+export const metadata = pageMetadata("Dados, BI e Automação", undefined, "/");
 
 export default function Home() {
   return (
     <Shell route="inicio">
       <section className="hero" id="inicio" aria-labelledby="nome">
-        <HeroWord />
         <div className="hero-content">
-          <p className="code-label">/início/</p>
+          <p className="code-label">/inicio/</p>
           <h1 id="nome">Oi, eu sou o Pedro<span>.</span></h1>
           <p className="hero-role">{profile.headline}</p>
           <p className="lede hero-lede">{profile.aboutOpening}</p>
@@ -28,26 +23,27 @@ export default function Home() {
             <ResumeLink />
           </div>
         </div>
+        <HeroWord />
       </section>
 
       <Section id="sobre" label="sobre-mim" title="Como eu trabalho">
         <div className="about-grid">
           <div className="about-copy">
-            <p>Sou bacharel em Ciência da Computação. No Banco do Brasil, trabalhei com dados de crédito para pessoa física. Também desenvolvo aplicações full stack com TypeScript, React, Next.js e Node.js.</p>
+            <p>{profile.homeAbout}</p>
             <a className="text-link" href={localPath("/sobre/")}>Mais sobre mim</a>
           </div>
+          <Portrait />
           <div className="about-side">
             <div className="profile-block"><h3 className="code-label">onde-estou</h3><p>{profile.location}</p></div>
             <div className="profile-block"><h3 className="code-label">online</h3><OnlineLinks /></div>
           </div>
-          <Portrait />
         </div>
       </Section>
 
-      {projects.some(isPublished) && (
-        <Section id="projetos" label="projetos-em-destaque" title="Projetos em destaque">
-          <ProjectIndex limit={3} />
-          <a className="text-link" href={localPath("/projetos/")}>Todos os projetos</a>
+      {publishedProjects("data").length > 0 && (
+        <Section id="projetos" label="projetos-em-destaque" title="Projetos de dados em destaque">
+          <ProjectIndex group="data" limit={3} />
+          <a className="text-link" href={localPath("/projetos/#dados")}>Todos os projetos de dados</a>
         </Section>
       )}
 

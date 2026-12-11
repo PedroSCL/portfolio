@@ -6,7 +6,7 @@ import { ptBR } from "@/data/locale";
 import { profile } from "@/data/portfolio";
 import { pageMetadata } from "@/data/site";
 
-export const metadata = pageMetadata("Contato", "Entre em contato comigo por e-mail ou LinkedIn, consulte meu GitHub ou baixe meu currículo.", "/contato/");
+export const metadata = pageMetadata("Contato", "Fale comigo sobre oportunidades em análise, engenharia de dados e BI. Confira também meu GitHub e meu currículo.", "/contato/");
 
 export default function ContactPage() {
   return (

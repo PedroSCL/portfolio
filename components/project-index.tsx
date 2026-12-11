@@ -1,14 +1,14 @@
 import { ptBR } from "@/data/locale";
 import { profile } from "@/data/portfolio";
-import { isPublished, projects } from "@/data/projects";
+import { publishedProjects, type ProjectGroup } from "@/data/projects";
 import { localPath } from "@/data/site";
 import { ExternalLink } from "./ui";
 
-export function ProjectIndex({ limit }: { limit?: number }) {
-  const published = projects.filter(isPublished).slice(0, limit);
+export function ProjectIndex({ group, limit }: { group: ProjectGroup; limit?: number }) {
+  const published = publishedProjects(group).slice(0, limit);
 
   if (!published.length) {
-    return <div className="project-empty"><p>{ptBR.projectsComingSoon}</p><ExternalLink href={profile.github}>Ver meu perfil no GitHub</ExternalLink></div>;
+    return <div className="project-empty"><p>{group === "data" ? ptBR.projectsComingSoon : "Ainda não publiquei projetos desta área."}</p><ExternalLink href={profile.github}>Ver meu perfil no GitHub</ExternalLink></div>;
   }
 
   return (

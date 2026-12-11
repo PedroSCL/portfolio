@@ -9,7 +9,7 @@ export const metadata = pageMetadata("Trajetória", "Minha experiência com dado
 export default function TimelinePage() {
   return (
     <Shell route="trajetoria">
-      <PageIntro label="/trajetoria/" title="Minha trajetória">Passei pelo suporte de TI, trabalhei com dados de crédito no Banco do Brasil e me formei em Ciência da Computação na UCB.</PageIntro>
+      <PageIntro label="/trajetoria/" title="Minha trajetória">Comecei no suporte de TI, trabalhei com dados de crédito no Banco do Brasil e me formei em Ciência da Computação na UCB.</PageIntro>
       {timeline.map(({ title, entries }) => (
         <Section key={title} id={title === "Experiência" ? "experiencia" : "formacao"} label={title.toLowerCase()} title={title}>
           <ol className="timeline">

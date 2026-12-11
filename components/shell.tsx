@@ -58,7 +58,7 @@ export function Shell({ route, detail, children }: { route: RouteId; detail?: st
             {detail && <li><span aria-current="page">{detail}</span></li>}
           </ol>
         </nav>
-        <a className="status-contact" href={localPath("/contato/")}>Vamos conversar</a>
+        {route !== "contato" && <a className="status-contact" href={localPath("/contato/")}>Vamos conversar</a>}
       </div>
       <Motion />
     </>

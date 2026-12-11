@@ -16,7 +16,10 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <div className="copy-email">
-      <button className="button button-outline" type="button" onClick={copy}>Copiar e-mail</button>
+      <div className="contact-action-row">
+        <a className="button button-primary" href={`mailto:${email}`}>Enviar e-mail</a>
+        <button className="button button-outline" type="button" onClick={copy}>Copiar e-mail</button>
+      </div>
       <p role="status">{message}</p>
     </div>
   );

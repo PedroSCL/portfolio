@@ -16,13 +16,12 @@ export default function ContactPage() {
         <div className="contact-layout">
           <div>
             <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
-            <div className="actions">
-              <a className="button button-primary" href={`mailto:${profile.email}`}>Enviar e-mail</a>
+            <CopyEmail email={profile.email} />
+            <div className="contact-action-row">
               <ExternalLink className="button button-outline" href={profile.linkedin}>LinkedIn</ExternalLink>
               <ExternalLink className="button button-outline" href={profile.github}>GitHub</ExternalLink>
               <ResumeLink />
             </div>
-            <CopyEmail email={profile.email} />
           </div>
           <Portrait />
         </div>

@@ -110,8 +110,13 @@ body:has(dialog[open]) { overflow: hidden; }
 .timeline-description { margin-top: .45rem; max-width: 40rem; }
 .contact-layout { display: grid; align-items: start; gap: 1.35rem; }
 .contact-layout > div { min-width: 0; overflow-wrap: anywhere; }
-.copy-email { display: flex; align-items: center; gap: .4rem .75rem; flex-wrap: wrap; margin-top: .7rem; }
-.copy-email [role="status"]:not(:empty) { max-width: 22rem; }
+.copy-email { margin-block-start: 1.15rem; }
+.copy-email [role="status"]:not(:empty) { max-width: 22rem; margin-block-start: .4rem; }
+.contact-action-row { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+.copy-email + .contact-action-row { margin-block-start: .6rem; }
+@media (max-width: 36.99rem) {
+  .contact-action-row .button { min-height: 2.75rem; padding-inline: .5rem; font-size: .8125rem; }
+}
 .project-empty { display: grid; gap: .5rem; border-block-start: 1px solid var(--rule); padding-block: 1rem; }
 .project-empty a { justify-self: start; font-weight: 700; }
 .project-row { display: grid; gap: .55rem 1.15rem; padding-block: 1.2rem; border-block-start: 1px solid var(--rule); color: var(--muted); text-decoration: none; }

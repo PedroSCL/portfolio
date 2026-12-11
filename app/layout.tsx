@@ -23,14 +23,6 @@ const sans = localFont({
   display: "swap",
 });
 
-const sansBold = localFont({
-  src: "../node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2",
-  weight: "700",
-  variable: "--font-dm-sans-bold",
-  preload: false,
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   icons: { icon: localPath("/favicon.svg") },
 };
@@ -42,7 +34,7 @@ const restoreTheme = `try {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={ptBR.lang} className={`${newsreader.variable} ${sans.variable} ${sansBold.variable}`} suppressHydrationWarning>
+    <html lang={ptBR.lang} className={`${newsreader.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
         <link rel="stylesheet" href={localPath("/motion.css")} media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)" />

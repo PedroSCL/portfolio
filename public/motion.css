@@ -66,7 +66,7 @@
     animation-range: entry 0% entry 70%;
   }
 
-  .reveal-line { display: block; overflow: clip; padding-block-end: .12em; margin-block-end: -.12em; }
+  .reveal-line { display: block; overflow: clip; padding-block: .08em .2em; margin-block: -.08em -.2em; }
   .reveal-line > span {
     display: block;
     animation: reveal-title linear both;
@@ -111,7 +111,7 @@
 }
 
 [data-spotlight], .hero { position: relative; isolation: isolate; }
-.hero { grid-template-columns: minmax(0, 1fr); overflow: clip; }
+.hero { overflow: clip; }
 
 [data-spotlight] > .spotlight-layer, .hero > .hero-glow {
   display: block;

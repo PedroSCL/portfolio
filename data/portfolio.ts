@@ -9,7 +9,10 @@ export const profile = {
   github: "https://github.com/PedroSCL",
   resumePath: "/curriculo.pdf",
   aboutOpening: "Gosto de entender qual pergunta a análise precisa responder e conferir se os dados sustentam a resposta.",
-  homeAbout: "Sou bacharel em Ciência da Computação e trabalhei com dados de crédito para pessoa física no Banco do Brasil, na Diretoria Estratégica de Varejo. Desenvolvi pipelines ETL e consultas em SQL, tratei dados com Python e SAS Guide, criei painéis em Power BI integrando diferentes fontes e documentei fontes e regras de negócio. Antes de analisar, procuro entender qual pergunta o negócio quer responder e conferir se os dados sustentam a resposta.",
+  homeAbout: [
+    "Sou bacharel em Ciência da Computação e trabalhei com dados de crédito para pessoa física no Banco do Brasil, na Diretoria Estratégica de Varejo.",
+    "Desenvolvi pipelines ETL e consultas em SQL, tratei dados com Python e SAS Guide, criei painéis em Power BI integrando diferentes fontes e documentei fontes e regras de negócio. Antes de analisar, procuro entender qual pergunta o negócio quer responder e conferir se os dados sustentam a resposta.",
+  ],
   about: [
     "No Banco do Brasil, apoiei análises de crédito para pessoa física sobre atração e retenção de clientes, rentabilização e relacionamento com clientes.",
     "No estágio, desenvolvi pipelines ETL e consultas SQL, tratei dados com Python e SAS Guide e criei painéis em Power BI integrando diferentes fontes. Também investiguei inconsistências e documentei fontes e regras de negócio.",

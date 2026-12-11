@@ -42,7 +42,7 @@ export default function Home() {
       <Section id="sobre" label="sobre-mim" title="Como eu trabalho">
         <div className="about-grid">
           <div className="about-copy">
-            <p>{profile.homeAbout}</p>
+            {profile.homeAbout.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <a className="text-link" href={localPath("/sobre/")}>Mais sobre mim</a>
           </div>
           <Portrait sizes="(min-width: 37rem) 208px, 216px" />

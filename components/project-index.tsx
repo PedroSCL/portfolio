@@ -1,6 +1,7 @@
 import { ptBR as copy } from "@/data/locale";
 import { profile } from "@/data/portfolio";
 import { isPublished, projects } from "@/data/projects";
+import { ExternalLink } from "./ui";
 
 export function ProjectIndex() {
   const published = projects.filter(isPublished);
@@ -9,7 +10,7 @@ export function ProjectIndex() {
     return (
       <div className="project-details project-empty">
         <p>{copy.projectsComingSoon}</p>
-        <a href={profile.github}>Ver meu perfil no GitHub</a>
+        <ExternalLink href={profile.github}>Ver meu perfil no GitHub</ExternalLink>
       </div>
     );
   }
@@ -28,8 +29,8 @@ export function ProjectIndex() {
               <p>{details.takeaway}</p>
               <p className="project-meta">{stack.join(" · ")}</p>
               <div className="link-row">
-                <a href={details.codeUrl} aria-label={`${copy.code} — ${title}`}>{copy.code}</a>
-                {details.demoUrl && <a href={details.demoUrl} aria-label={`${copy.demo} — ${title}`}>{copy.demo}</a>}
+                <ExternalLink href={details.codeUrl} context={title}>{copy.code}</ExternalLink>
+                {details.demoUrl && <ExternalLink href={details.demoUrl} context={title}>{copy.demo}</ExternalLink>}
               </div>
             </div>
           </article>

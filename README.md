@@ -18,7 +18,7 @@ Abra [localhost:3000](http://localhost:3000). Use `npm run typecheck` para verif
 - Em [data/portfolio.ts](data/portfolio.ts), edite a apresentação, os links, as competências e a trajetória. A lista de informações pendentes fica no [TODO.md](TODO.md).
 - Em [data/projects.ts](data/projects.ts), preencha `published` somente para um projeto com repositório público. Informe `codeUrl`, `problem` e `takeaway`. Você pode também informar `year`, `status` e `demoUrl`. Os demais projetos aparecem em uma linha de desenvolvimento.
 - Para atualizar o currículo, substitua `public/curriculo.pdf`. Os dois botões já apontam para esse arquivo.
-- O site carrega `public/img_portflolio.jpg`. Para trocar o retrato, substitua a imagem ou ajuste seu caminho em `data/portfolio.ts` e suas dimensões em `app/page.tsx`.
+- Para trocar o retrato, substitua `public/img_portflolio.jpg`. O Next.js detecta as dimensões e gera uma nova URL quando o conteúdo da imagem muda. Se mudar o nome, ajuste o import em `app/page.tsx`.
 - Os rótulos em português ficam em [data/locale.ts](data/locale.ts). Os metadados ficam em `app/layout.tsx` e a imagem de compartilhamento, de 1200 × 630, em `public/og.png`. Para adicionar inglês, crie um dicionário e versões traduzidas dos dados, reutilize os componentes em uma rota estática `/en/` e ajuste o idioma e os metadados por rota.
 - As cores de ambos os temas ficam em [app/globals.css](app/globals.css). Newsreader, DM Sans e IBM Plex Mono vêm do Fontsource e são servidas localmente por `next/font/local`.
 

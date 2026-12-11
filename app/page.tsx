@@ -1,7 +1,8 @@
 import Image from "next/image";
+import portrait from "@/public/img_portflolio.jpg";
 import { ProjectIndex } from "@/components/project-index";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Section } from "@/components/ui";
+import { ExternalLink, Section } from "@/components/ui";
 import { ptBR as copy } from "@/data/locale";
 import { profile, skills, timeline } from "@/data/portfolio";
 
@@ -35,16 +36,14 @@ export default function Home() {
             <p className="hero-intro">Trabalhei com dados de crédito para pessoa física no Banco do Brasil. Também desenvolvo aplicações full stack com TypeScript, React, Next.js e Node.js.</p>
             <div className="link-row hero-links">
               <ResumeLink primary />
-              <a href={profile.linkedin}>LinkedIn</a>
-              <a href={profile.github}>GitHub</a>
+              <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
+              <ExternalLink href={profile.github}>GitHub</ExternalLink>
             </div>
           </div>
           <figure className="portrait">
             <Image
-              src={`${basePath}${profile.photoPath}`}
+              src={portrait}
               alt={`Retrato de ${profile.shortName}`}
-              width={1147}
-              height={1070}
               loading="eager"
               fetchPriority="high"
             />
@@ -97,8 +96,8 @@ export default function Home() {
           <p>{copy.contactIntro}</p>
           <address className="link-row mt-4 not-italic">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a href={profile.linkedin}>LinkedIn</a>
-            <a href={profile.github}>GitHub</a>
+            <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
+            <ExternalLink href={profile.github}>GitHub</ExternalLink>
             <ResumeLink />
           </address>
         </Section>
@@ -108,8 +107,8 @@ export default function Home() {
       <footer className="site-footer shell">
         <p>© 2026 {profile.name}</p>
         <div className="footer-links">
-          <a href={profile.linkedin}>LinkedIn</a>
-          <a href={profile.github}>GitHub</a>
+          <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
+          <ExternalLink href={profile.github}>GitHub</ExternalLink>
         </div>
       </footer>
     </>

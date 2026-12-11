@@ -17,7 +17,9 @@ export const profile = {
 };
 
 export const skills = [
-  { title: "Dados e qualidade", items: ["Python", "PySpark", "SQL (MySQL, PostgreSQL)", "Pipelines ETL", "SAS Guide", "Documentação de dados", "NLP", "machine learning"] },
+  { title: "Dados e engenharia", items: ["Python", "PySpark", "Pipelines ETL", "SAS Guide", "Documentação de dados"] },
+  { title: "Bancos de dados", items: ["SQL (MySQL, PostgreSQL)"] },
+  { title: "Análise e IA", items: ["NLP", "Machine learning"] },
   { title: "Business Intelligence", items: ["Power BI", "Integração de fontes"] },
   { title: "Desenvolvimento full stack", items: ["TypeScript", "React", "Next.js", "Node.js"] },
   { title: "Suporte de TI", items: ["Help Desk", "SAP (suporte)"] },

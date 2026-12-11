@@ -89,11 +89,11 @@
 
 .portfolio-section { display: grid; gap: .9rem; border-block-start: 1px solid var(--rule); padding-block: clamp(1.9rem, 4.5vw, 3.6rem); }
 .section-heading { font: 600 clamp(1.9rem, 4vw, 3rem)/1.06 var(--serif); letter-spacing: -.035em; }
-.section-body { min-width: 0; max-width: 42.5rem; color: var(--body); }
-.about { display: grid; gap: 1rem; }
+.section-body { min-width: 0; color: var(--body); }
+.about { display: grid; gap: 1rem; max-width: 42.5rem; }
 .about strong { color: var(--ink); font-weight: 720; }
 
-.detail-row { display: grid; gap: .3rem 1rem; padding-block: .75rem; border-block-start: 1px solid var(--rule); }
+.detail-row { display: grid; gap: .3rem clamp(1.25rem, 3vw, 2.25rem); padding-block: .75rem; border-block-start: 1px solid var(--rule); }
 .detail-label { color: var(--ink); font-size: 1rem; line-height: 1.6; font-weight: 720; text-wrap: wrap; overflow-wrap: anywhere; }
 
 .timeline-groups { display: grid; gap: 1.6rem; }
@@ -104,9 +104,10 @@
 .timeline li::before { position: absolute; inset-inline-start: -.25rem; inset-block-start: .53rem; width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); content: ""; }
 .timeline h4 { color: var(--ink); font-size: 1.2rem; font-weight: 720; line-height: 1.32; }
 .timeline-detail { margin-block-start: .12rem; }
-.timeline-period { margin-block-start: .4rem; font: 400 .875rem/1.5 var(--font-plex), ui-monospace, monospace; }
-.timeline-description { margin-block-start: .4rem; }
+.timeline-period { margin-block-start: .4rem; color: var(--ink); font: 400 .9375rem/1.5 var(--font-plex), ui-monospace, monospace; }
+.timeline-description { margin-block-start: .4rem; max-width: 42.5rem; }
 .project-details { display: grid; gap: .3rem; }
+.project-empty { border-block-start: 1px solid var(--rule); padding-block: .75rem; }
 .project-details > a { justify-self: start; font-weight: 650; }
 .project-meta { font-size: 1rem; }
 .site-footer {

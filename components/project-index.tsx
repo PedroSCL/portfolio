@@ -7,12 +7,9 @@ export function ProjectIndex() {
 
   if (!published.length) {
     return (
-      <div className="detail-row">
-        <h3 className="detail-label">GitHub</h3>
-        <div className="project-details">
-          <p>{copy.projectsComingSoon}</p>
-          <a href={profile.github}>Ver meu perfil no GitHub</a>
-        </div>
+      <div className="project-details project-empty">
+        <p>{copy.projectsComingSoon}</p>
+        <a href={profile.github}>Ver meu perfil no GitHub</a>
       </div>
     );
   }

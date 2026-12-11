@@ -22,8 +22,9 @@ type Messages = {
   };
   quote: string;
   about: string[];
-  work: { title: string; description: string }[];
+  work: { title: string; summary: string; description: string; stack: readonly string[] }[];
   career: readonly { title: string; detail: string; period: string; description?: string }[];
+  carousel: { name: string; previous: string; next: string; browse: string; position: string };
   projectCopy: Record<string, { title: string; description: string; evidence: string }>;
   techLabels: string[];
   nav: [string, string, string, string, string, string, string];
@@ -59,13 +60,17 @@ export const messages: Record<Locale, Messages> = {
       caption: "Fluxo conceitual de dados",
     },
     quote: profile.aboutOpening,
-    about: [profile.homeAbout[0], ...profile.about],
+    about: [
+      "Sou bacharel em Ciência da Computação pela Universidade Católica de Brasília. No Banco do Brasil, trabalhei na Diretoria Estratégica de Varejo com dados de crédito para pessoa física.",
+      ...profile.about,
+    ],
     work: [
-      { title: "Dados e engenharia", description: "Pipelines ETL, consultas SQL, tratamento de dados com Python e SAS Guide, investigação de inconsistências e documentação de regras de negócio." },
-      { title: "Business Intelligence", description: "Painéis em Power BI que integram diferentes fontes para apoiar análises de crédito para pessoa física." },
-      { title: "Desenvolvimento e IA", description: "Desenvolvimento web com TypeScript, React, Next.js e Node.js, além do protótipo de visão computacional para Libras." },
+      { title: "Dados e engenharia", summary: "Preparo e validação de dados para análise.", description: "No Banco do Brasil, desenvolvi pipelines ETL e consultas SQL, tratei dados com Python e SAS Guide, investiguei inconsistências e documentei fontes e regras de negócio.", stack: ["Python", "PySpark", "SQL", "ETL", "SAS Guide"] },
+      { title: "Business Intelligence", summary: "Painéis que reúnem dados de diferentes fontes.", description: "Criei painéis em Power BI para apoiar análises de atração e retenção de clientes, rentabilização e relacionamento no contexto de crédito para pessoa física.", stack: ["Power BI", "SQL"] },
+      { title: "Desenvolvimento e IA", summary: "Aplicações web e protótipos de visão computacional.", description: "No Fixsi, trabalhei com API REST, modelagem de banco de dados, autenticação e comunicação em tempo real. Também desenvolvi um protótipo que reconhece gestos de Libras usando visão computacional e deep learning.", stack: ["TypeScript", "React", "Next.js", "Node.js", "Python", "OpenCV", "MediaPipe", "LSTM"] },
     ],
     career: [...timeline[0].entries, ...timeline[1].entries],
+    carousel: { name: "Projetos publicados", previous: "Projeto anterior", next: "Próximo projeto", browse: "Use as setas do teclado ou deslize para navegar.", position: "Projeto {current} de {total}" },
     projectCopy: {},
     techLabels: ["Dados e engenharia", "Análise de dados e BI", "Inteligência artificial", "Desenvolvimento", "Bancos de dados"],
     nav: ["Sobre", "O que eu faço", "Carreira", "Projetos", "Tecnologias", "Terminal", "Contato"],
@@ -94,20 +99,21 @@ export const messages: Record<Locale, Messages> = {
     },
     quote: "I like to start with the question the analysis needs to answer and check whether the data supports the answer.",
     about: [
-      "I earned a bachelor’s degree in Computer Science and worked with consumer credit data in Banco do Brasil’s Retail Strategy Division.",
+      "I earned a bachelor’s degree in Computer Science from the Catholic University of Brasília. At Banco do Brasil, I worked with consumer credit data in the Retail Strategy Division.",
       "I supported consumer credit analysis focused on customer acquisition, retention, profitability, and customer relationships.",
       "During my internship, I built ETL pipelines and SQL queries, processed data with Python and SAS Guide, and built Power BI dashboards that brought together several sources. I also investigated inconsistencies and documented data sources and business rules.",
     ],
     work: [
-      { title: "Data engineering", description: "ETL pipelines, SQL queries, data processing with Python and SAS Guide, data quality investigations, and business rule documentation." },
-      { title: "Business Intelligence", description: "Power BI dashboards that combine data from several sources to support consumer credit analysis." },
-      { title: "Software development and AI", description: "Web development with TypeScript, React, Next.js, and Node.js, alongside a computer vision prototype for Brazilian Sign Language." },
+      { title: "Data engineering", summary: "Preparing and validating data for analysis.", description: "At Banco do Brasil, I built ETL pipelines and SQL queries, processed data with Python and SAS Guide, investigated inconsistencies, and documented data sources and business rules.", stack: ["Python", "PySpark", "SQL", "ETL", "SAS Guide"] },
+      { title: "Business Intelligence", summary: "Dashboards that bring together data from multiple sources.", description: "I built Power BI dashboards to support analysis of customer acquisition, retention, profitability, and customer relationships in consumer credit.", stack: ["Power BI", "SQL"] },
+      { title: "Software development and AI", summary: "Web applications and computer vision prototypes.", description: "On Fixsi, I worked with a REST API, database modeling, authentication, and real-time communication. I also built a prototype that uses computer vision and deep learning to recognize Brazilian Sign Language gestures.", stack: ["TypeScript", "React", "Next.js", "Node.js", "Python", "OpenCV", "MediaPipe", "LSTM"] },
     ],
     career: [
       { title: "Data Intern", detail: "Banco do Brasil · Retail Strategy Division", period: "April 2025 to December 2026", description: "Analyzed and prepared consumer credit data, built ETL pipelines and dashboards, investigated inconsistencies, and documented data sources and business rules." },
       { title: "IT Support Apprentice", detail: "Gravia Perfilados", period: "June 2024 to April 2025", description: "Help desk support for users and support for the SAP ERP." },
       { title: "Bachelor’s degree in Computer Science", detail: "Catholic University of Brasília (UCB)", period: "Completed in December 2026" },
     ],
+    carousel: { name: "Published projects", previous: "Previous project", next: "Next project", browse: "Use the arrow keys or swipe to browse.", position: "Project {current} of {total}" },
     projectCopy: {
       "ia-tradutor-libras": { title: "Libras AI Translator", description: "A computer vision and deep learning prototype that converts Brazilian Sign Language gestures into text and audio.", evidence: "Recognizes 11 signs in real time." },
       fixsi: { title: "Fixsi, a services marketplace", description: "An academic web platform connecting customers with service providers and equipment rental companies.", evidence: "REST API, database modeling, authentication, and real-time communication." },

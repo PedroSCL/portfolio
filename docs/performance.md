@@ -67,3 +67,20 @@ No build estático local, com Chrome sem extensões, as notas de Acessibilidade,
 | Inglês | 98 / 98 | 100 / 100 | 2,28 / 2,29 s |
 
 O LCP no desktop ficou em aproximadamente 0,50 s. O CLS máximo foi 0,0003 e o TBT máximo foi 35 ms. O JavaScript inicial ficou em **136,12 KiB gzip** por idioma, um acréscimo de **0,49 KiB** em relação à Fase 1. JavaScript próprio adiado: **0 KiB**. INP não foi medido na auditoria de navegação.
+
+## Fase 3 do portfólio interativo
+
+Os detalhes de atuação e carreira usam `details/summary` nativos. O carrossel é uma lista com rolagem horizontal e CSS Scroll Snap. O código do cliente sincroniza a posição, os botões e as setas de teclado. As duas capas e os ícones de tecnologias são SVG próprios, renderizados no servidor, sem requisições adicionais.
+
+O conteúdo permanece disponível sem JavaScript. As entradas por rolagem dependem do suporte a `animation-timeline: view()`, de ponteiro preciso e das preferências de movimento do visitante. Sem essa combinação, as seções aparecem com o mesmo conteúdo estático.
+
+No build estático local, Acessibilidade, Boas práticas e SEO ficaram em 100 nas oito auditorias. As colunas apresentam **claro / escuro**.
+
+| Página | Performance mobile | Performance desktop | LCP mobile |
+| --- | ---: | ---: | ---: |
+| Português | 98 / 98 | 100 / 100 | 2,32 / 2,29 s |
+| Inglês | 98 / 98 | 100 / 100 | 2,29 / 2,28 s |
+
+O LCP desktop ficou entre 0,49 e 0,50 s. O maior CLS foi 0,0003 e o maior TBT, 38 ms. O JavaScript inicial foi **136,78 KiB gzip** em cada idioma, **0,65 KiB** a mais que na Fase 2. JavaScript próprio adiado: **0 KiB**. Nenhuma dependência nova. A auditoria de navegação não mede INP.
+
+O teste a 320 px detectou rolagem horizontal da página causada pelo texto acessível de um slide fora do visor. O próprio carrossel passou a ser o contêiner de posicionamento desse conteúdo, preservando a navegação horizontal apenas dentro da lista.

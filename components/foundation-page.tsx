@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
-import { languageLink, messages, navigationIds, restoreLanguage, sectionIds, technologies, type Locale } from "@/data/interactive";
+import { languageLink, messages, navigationIds, restoreLanguage, sectionIds, type Locale } from "@/data/interactive";
 import { profile } from "@/data/portfolio";
-import { publishedProjects } from "@/data/projects";
 import { localPath } from "@/data/site";
 import { FoundationNavState } from "./foundation-nav-state";
 import { FoundationHero } from "./foundation-hero";
+import { PortfolioAbout, PortfolioCareer, PortfolioProjects, PortfolioTechnologies, PortfolioWork } from "./foundation-sections";
 import { MobileMenu } from "./mobile-menu";
-import { Portrait } from "./profile-parts";
 import { ThemeToggle } from "./theme-toggle";
 import "@/app/interactive.css";
 
@@ -77,47 +76,23 @@ export function FoundationPage({ locale }: { locale: Locale }) {
         <FoundationHero locale={locale} />
 
         <Section id="sobre" title={titles.sobre}>
-          <div className="portfolio-about">
-            <div>
-              {copy.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              <blockquote>{copy.quote}</blockquote>
-            </div>
-            <Portrait alt={labels.portrait} motion={false} />
-          </div>
+          <PortfolioAbout locale={locale} />
         </Section>
 
         <Section id="atuacao" title={titles.atuacao}>
-          <ul className="portfolio-rows">{copy.work.map(({ title, description }) => (
-            <li key={title}><h3>{title}</h3><p>{description}</p></li>
-          ))}</ul>
+          <PortfolioWork locale={locale} />
         </Section>
 
         <Section id="carreira" title={titles.carreira}>
-          <ol className="portfolio-rows">{copy.career.map(({ title, detail, period, description }) => (
-            <li key={title}><p className="portfolio-period">{period}</p><h3>{title}</h3><p>{detail}</p>{description && <p>{description}</p>}</li>
-          ))}</ol>
+          <PortfolioCareer locale={locale} />
         </Section>
 
         <Section id="projetos" title={titles.projetos}>
-          <ul className="portfolio-rows">{publishedProjects().map(({ slug, title, stack, published }) => {
-            const project = copy.projectCopy[slug];
-            if (locale === "en" && !project) return null;
-            const projectTitle = project?.title ?? title;
-            return <li key={slug}>
-              <h3>{projectTitle}</h3>
-              <p>{project?.description ?? published.problem}</p>
-              <p>{project?.evidence ?? published.takeaway ?? published.solution}</p>
-              <p className="portfolio-stack">{stack.join(" · ")}</p>
-              <a href={published.codeUrl} target="_blank" rel="noopener noreferrer">{labels.code}<span className="sr-only"> — {projectTitle} ({labels.newTab})</span></a>
-            </li>;
-          })}</ul>
-          {publishedProjects("data").length === 0 && <p className="portfolio-pending">{labels.pending} {github}</p>}
+          <PortfolioProjects locale={locale} />
         </Section>
 
         <Section id="tecnologias" title={titles.tecnologias}>
-          <dl className="portfolio-rows">{technologies.map((group, index) => (
-            <div key={copy.techLabels[index]}><dt>{copy.techLabels[index]}</dt><dd>{group.join(" · ")}</dd></div>
-          ))}</dl>
+          <PortfolioTechnologies locale={locale} />
         </Section>
 
         <Section id="terminal" title={labels.terminal}>

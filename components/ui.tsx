@@ -11,7 +11,7 @@ export function ExternalLink({ href, children, context, className }: { href: str
 
 export function Section({ id, label, title, children }: { id: string; label: string; title: string; children: ReactNode }) {
   return (
-    <section className="section" id={id} aria-labelledby={`${id}-title`} data-enter>
+    <section className="section" id={id} aria-labelledby={`${id}-title`}>
       <header className="section-heading"><span className="code-label">{label}</span><h2 id={`${id}-title`}>{title}</h2></header>
       <div className="section-content">{children}</div>
     </section>

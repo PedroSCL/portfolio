@@ -3,7 +3,6 @@ import { ptBR } from "@/data/locale";
 import { profile } from "@/data/portfolio";
 import { localPath, navigation, type RouteId } from "@/data/site";
 import { MobileMenu } from "./mobile-menu";
-import { Motion } from "./motion";
 import { ThemeToggle } from "./theme-toggle";
 import { ExternalLink } from "./ui";
 
@@ -60,7 +59,6 @@ export function Shell({ route, detail, children }: { route: RouteId; detail?: st
         </nav>
         {route !== "contato" && <a className="status-contact" href={localPath("/contato/")}>Vamos conversar</a>}
       </div>
-      <Motion />
     </>
   );
 }

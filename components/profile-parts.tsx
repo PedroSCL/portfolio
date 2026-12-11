@@ -1,12 +1,20 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import portrait from "@/public/img_portflolio.jpg";
 import { ptBR } from "@/data/locale";
 import { profile } from "@/data/portfolio";
 import { localPath } from "@/data/site";
 import { ExternalLink } from "./ui";
 
-export function Portrait() {
-  return <Image className="portrait" src={portrait} alt={`Retrato de ${profile.shortName}`} />;
+export function Portrait({ sizes = "216px" }: { sizes?: string }) {
+  const { props } = getImageProps({
+    className: "portrait",
+    src: portrait,
+    alt: `Retrato de ${profile.shortName}`,
+    sizes,
+    loading: "lazy",
+    loader: ({ src, width }) => localPath(`/optimized/portrait-${width}.webp?v=${src.split("/").pop()}`),
+  });
+  return <img {...props} />;
 }
 
 export function ResumeLink({ className = "button button-outline" }: { className?: string }) {
@@ -25,14 +33,14 @@ export function OnlineLinks() {
 
 export function ContactCallout() {
   return (
-    <section className="contact-callout" id="contato" aria-labelledby="callout-title" data-enter>
+    <section className="contact-callout" id="contato" aria-labelledby="callout-title">
       <div>
         <p className="code-label">vamos-conversar</p>
         <h2 id="callout-title">Vamos conversar?</h2>
         <p>{ptBR.contactIntro}</p>
         <a className="button button-primary" href={localPath("/contato/")}>Entre em contato</a>
       </div>
-      <Portrait />
+      <Portrait sizes="(min-width: 56rem) 152px, 17vw" />
     </section>
   );
 }

@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
 
 @layer base {
   :root {
@@ -14,7 +16,7 @@
     --rail-active: light-dark(#dae9e6, #304646);
     --serif: var(--font-newsreader), Georgia, serif;
     --sans: var(--font-dm-sans), system-ui, sans-serif;
-    --mono: var(--font-plex), ui-monospace, monospace;
+    --mono: ui-monospace, monospace;
     --frame: .7rem;
     --bar: 3.4rem;
     --rail: 3.65rem;
@@ -99,6 +101,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .online-links a { font-weight: 700; }
 .portrait { display: block; width: min(100%, 13.5rem); height: auto; justify-self: start; border: 1px solid var(--rule); border-radius: .42rem; }
 .contact-callout { display: grid; gap: 1rem 2rem; align-items: center; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--rule); border-radius: .38rem; background: var(--surface); margin-block: clamp(1.75rem, 5vw, 4rem); padding: clamp(1rem, 4.3vw, 2.75rem); }
+.contact-callout { content-visibility: auto; contain-intrinsic-block-size: auto 14rem; }
 .contact-callout h2 { margin-block-end: .3em; }
 .contact-callout .portrait { justify-self: end; width: min(17vw, 9.5rem); }
 .contact-callout .button { margin-block-start: .9rem; }
@@ -164,4 +167,17 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: no-preference) {
   .project-row, .button { transition: background-color 150ms ease-out; }
+
+  @supports (animation-timeline: scroll()) {
+    .hero-word {
+      animation: shift-word linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 360px;
+    }
+  }
+}
+
+@keyframes shift-word {
+  from { transform: translateX(0); }
+  to { transform: translateX(-36px); }
 }

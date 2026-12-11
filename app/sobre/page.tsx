@@ -18,7 +18,7 @@ export default function AboutPage() {
             <p>Também desenvolvo aplicações full stack e projetos de inteligência artificial.</p>
             <a className="text-link" href={localPath("/trajetoria/")}>Ver minha trajetória</a>
           </div>
-          <Portrait />
+          <Portrait sizes="(min-width: 37rem) 208px, 216px" />
           <div className="about-side">
             <div className="profile-block"><h3 className="code-label">onde-estou</h3><p>{profile.location}</p></div>
             <div className="profile-block"><h3 className="code-label">online</h3><OnlineLinks /></div>

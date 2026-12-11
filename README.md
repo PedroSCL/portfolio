@@ -18,9 +18,9 @@ Abra [localhost:3000](http://localhost:3000). Use `npm run typecheck` para verif
 - Em [data/portfolio.ts](data/portfolio.ts), edite a apresentação, os links, as competências e a trajetória. A lista de informações pendentes fica no [TODO.md](TODO.md).
 - Em [data/projects.ts](data/projects.ts), use `group: "data"` para projetos de dados e `group: "other"` para trabalhos complementares. Preencha `published` somente para um projeto com repositório público, informando `codeUrl` e `problem`. Acrescente `data`, `solution` e `takeaway` quando estiverem documentados. Você pode incluir `year`, `status`, `demoUrl` e uma capa 16:9 com `cover: { src, alt }`. A home destaca apenas projetos de dados publicados.
 - Para atualizar o currículo, substitua `public/curriculo.pdf`. Os dois botões já apontam para esse arquivo.
-- Para trocar o retrato, substitua `public/img_portflolio.jpg`. O Next.js detecta as dimensões e gera uma nova URL quando o conteúdo da imagem muda. Se mudar o nome, ajuste o import em `app/page.tsx`.
+- Para trocar o retrato, substitua `public/img_portflolio.jpg`. O build gera as variantes WebP e o Next.js detecta as dimensões. Se mudar o nome, ajuste o caminho em `next.config.ts` e o import em `components/profile-parts.tsx`.
 - Os rótulos compartilhados ficam em [data/locale.ts](data/locale.ts). Cada rota define título e descrição com o helper em `data/site.ts`, que gera Open Graph e Twitter com a imagem de 1200 × 630 em `public/og.png`. Para adicionar inglês, crie um dicionário e versões traduzidas dos dados, reutilize os componentes em uma rota estática `/en/` e ajuste o idioma e os metadados por rota.
-- As cores de ambos os temas ficam em [app/globals.css](app/globals.css). Newsreader, DM Sans e IBM Plex Mono vêm do Fontsource e são servidas localmente por `next/font/local`.
+- As cores de ambos os temas ficam em [app/globals.css](app/globals.css). Newsreader e DM Sans vêm do Fontsource e são servidas localmente por `next/font/local`. Os limites de carregamento estão em [docs/performance.md](docs/performance.md).
 
 ## Publicar na Vercel
 

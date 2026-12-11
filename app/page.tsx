@@ -43,8 +43,8 @@ export default function Home() {
             <Image
               src={`${basePath}${profile.photoPath}`}
               alt={`Retrato de ${profile.shortName}`}
-              width={305}
-              height={308}
+              width={1147}
+              height={1070}
               loading="eager"
               fetchPriority="high"
             />

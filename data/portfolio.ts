@@ -8,7 +8,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/pedroscl/",
   github: "https://github.com/PedroSCL",
   resumePath: "/curriculo.pdf",
-  photoPath: "/pedro-retrato.webp",
+  photoPath: "/img_portflolio.jpg",
   aboutOpening: "Gosto de entender qual pergunta a análise precisa responder e conferir se os dados sustentam a resposta.",
   about: [
     "No Banco do Brasil, apoiei análises de crédito para pessoa física sobre atração e retenção de clientes, rentabilização e relacionamento com clientes.",

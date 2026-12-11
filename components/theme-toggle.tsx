@@ -21,9 +21,9 @@ function isDark() {
   return theme ? theme === "dark" : window.matchMedia(media).matches;
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ labels = ptBR.theme }: { labels?: { light: string; dark: string } }) {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
-  const label = dark ? ptBR.theme.light : ptBR.theme.dark;
+  const label = dark ? labels.light : labels.dark;
 
   function toggle() {
     const theme = isDark() ? "light" : "dark";

@@ -36,6 +36,8 @@ export default async function ProjectPage({ params }: Props) {
     <Shell route="projetos" detail={`/projetos/${project.slug}/`}>
       <PageIntro label="estudo-de-caso" title={project.title}>{project.category}{details.year && ` · ${details.year}`}</PageIntro>
       {details.cover && (
+        // Case covers may be external, and the static export has no image optimizer.
+        // eslint-disable-next-line @next/next/no-img-element
         <img className="case-cover" src={details.cover.src.startsWith("/") ? localPath(details.cover.src) : details.cover.src}
           width={960} height={540} alt={details.cover.alt} decoding="async" />
       )}

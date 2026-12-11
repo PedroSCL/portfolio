@@ -7,19 +7,23 @@ import { localPath } from "@/data/site";
 import { ExternalLink } from "./ui";
 import { Spotlight } from "./spotlight";
 
-export function Portrait({ sizes = "216px" }: { sizes?: string }) {
+export function Portrait({ sizes = "216px", alt = `Retrato de ${profile.shortName}`, motion = true }: {
+  sizes?: string; alt?: string; motion?: boolean;
+}) {
   const { props } = getImageProps({
     className: "portrait",
     src: portrait,
-    alt: `Retrato de ${profile.shortName}`,
+    alt,
     sizes,
     loading: "lazy",
     loader: ({ src, width }) => localPath(`/optimized/portrait-${width}.webp?v=${src.split("/").pop()}`),
   });
   return (
-    <div className="portrait-stage" data-tilt={optionalEffects.tilt ? "" : undefined}>
-      <img {...props} />
-      {optionalEffects.tilt && <span className="portrait-specular" aria-hidden="true" />}
+    <div className="portrait-stage" data-tilt={motion && optionalEffects.tilt ? "" : undefined}>
+      {/* getImageProps generates the static WebP srcset without a client image runtime. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img {...props} alt={alt} />
+      {motion && optionalEffects.tilt && <span className="portrait-specular" aria-hidden="true" />}
     </div>
   );
 }

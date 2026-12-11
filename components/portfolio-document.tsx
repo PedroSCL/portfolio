@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { optionalEffects } from "@/data/effects";
-import { ptBR } from "@/data/locale";
 import { localPath } from "@/data/site";
-import "./globals.css";
+import "@/app/globals.css";
 
 const newsreader = localFont({
   src: "../node_modules/@fontsource/newsreader/files/newsreader-latin-600-normal.woff2",
@@ -23,7 +22,7 @@ const sans = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const portfolioDocumentMetadata: Metadata = {
   icons: { icon: localPath("/favicon.svg") },
 };
 
@@ -32,14 +31,13 @@ const restoreTheme = `try {
   if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
 } catch {}`;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export function PortfolioDocument({ children, lang }: { children: ReactNode; lang: "pt-BR" | "en" }) {
   return (
-    <html lang={ptBR.lang} className={`${newsreader.variable} ${sans.variable}`} suppressHydrationWarning>
-      <head>
+    <html lang={lang} className={`${newsreader.variable} ${sans.variable}`} suppressHydrationWarning>
+      <body data-route-fade={optionalEffects.pageTransition ? "true" : undefined}>
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
-        <link rel="stylesheet" href={localPath("/motion.css")} media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)" />
-      </head>
-      <body data-route-fade={optionalEffects.pageTransition ? "true" : undefined}>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }

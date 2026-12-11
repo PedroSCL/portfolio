@@ -7,6 +7,7 @@ Valide a home e as páginas internas afetadas com Lighthouse em modo mobile, cla
 | Largest Contentful Paint (LCP) | ≤ 2,5 s |
 | Total Blocking Time (TBT) | ≤ 200 ms |
 | Cumulative Layout Shift (CLS) | ≤ 0,10 |
+| Interaction to Next Paint (INP), quando mensurável | ≤ 200 ms |
 | JavaScript inicial próprio, incluindo Next.js e React, por rota | ≤ 145 KiB gzip |
 | Aumento total de JavaScript dos efeitos por rota | ≤ 15 KiB gzip |
 | Módulo carregado após interação de ponteiro | ≤ 6 KiB gzip |
@@ -25,10 +26,29 @@ npm run start
 
 Mantenha imagens fora da dobra com carga preguiçosa e dimensões reservadas. Dê prioridade a uma imagem apenas quando ela for o elemento de LCP. O build gera variantes WebP do retrato a partir do JPEG original. As fontes latinas são locais e o título tem preload.
 
-Antes de acrescentar um efeito, registre seu custo em bytes e tempo de execução. Preserve os limites em ambos os temas, respeite `prefers-reduced-motion` e limite as animações a transformações e opacidade. Interrompa a sequência de mudanças se Performance cair abaixo de 95 no teste mobile local. A palavra decorativa da home usa SVG e CSS.
+Antes de acrescentar um efeito, registre seu custo em bytes e tempo de execução. Preserve os limites em ambos os temas, respeite `prefers-reduced-motion` e limite as animações a transformações e opacidade. A meta é Performance ≥ 95 e 100 em Acessibilidade, Boas práticas e SEO no mobile e no desktop.
 
-A folha de movimento só é aplicada em dispositivos com ponteiro preciso, hover e movimento reduzido desativado. Neles, o primeiro movimento elegível carrega o único módulo de ponteiro. Quando o navegador não oferece `view()`, esse módulo usa IntersectionObserver. Sem JavaScript, as seções continuam visíveis. A faixa da home tem um controle de pausa acessível pelo teclado.
+A folha de movimento das páginas existentes só é aplicada em dispositivos com ponteiro preciso, hover e movimento reduzido desativado. Neles, o primeiro movimento elegível carrega o módulo de ponteiro. A página bilíngue da Fase 1 não carrega esse módulo ou sua folha de estilos.
 
 Cursor adicional, inclinação e transição curta de entrada têm controles independentes em [data/effects.ts](../data/effects.ts). Alterar uma opção requer um novo build. O cursor nativo continua disponível.
 
 O preview autenticado da Vercel pode responder com `X-Robots-Tag: noindex`. Registre essa diretiva à parte e use o build local para verificar as auditorias de SEO que dependem da indexação.
+
+## Fase 1 do portfólio interativo
+
+A página e os textos PT/EN são renderizados no build. O JavaScript da aplicação controla o diálogo mobile, a escolha de tema e o indicador da seção ativa. Os links de idioma levam a documentos com `lang`, canonical e hreflang próprios. O retrato mantém dimensões reservadas e usa as variantes WebP do build anterior. DM Sans e Newsreader são fontes locais.
+
+ESLint e a configuração oficial do Next.js foram adicionados apenas às dependências de desenvolvimento. A página bilíngue não adia módulos de interatividade próprios nesta fase. Os próximos incrementos devem medir separadamente o JavaScript inicial e o carregado após interação.
+
+Medições no build estático local, com Chrome sem extensões e perfis Lighthouse mobile e desktop. As colunas de tema estão na ordem **claro / escuro**.
+
+| Página | Dispositivo | Performance | LCP | TBT máximo |
+| --- | --- | ---: | ---: | ---: |
+| Português | Mobile | 98 / 98 | 2,30 / 2,28 s | 27 ms |
+| Inglês | Mobile | 98 / 99 | 2,28 / 2,27 s | 23 ms |
+| Português | Desktop | 100 / 100 | 0,50 / 0,49 s | 0 ms |
+| Inglês | Desktop | 100 / 100 | 0,49 / 0,49 s | 0 ms |
+
+Acessibilidade, Boas práticas e SEO ficaram em 100 nas oito medições. O maior CLS foi de 0,0003. INP não foi medido na auditoria de navegação. JavaScript inicial em cada idioma: **135,63 KiB gzip**, incluindo Next.js e React. JavaScript próprio adiado: **0 KiB**.
+
+A primeira rodada encontrou um 404 na requisição de favicon após a separação dos layouts de idioma. A referência a `/favicon.svg` foi fixada nos dois layouts e todas as auditorias foram repetidas. A maior parte do JavaScript inicial é compartilhada pelo framework. A folga restante até 2,5 s de LCP é de cerca de 0,20 s no mobile, por isso elementos gráficos da fase seguinte devem ficar fora do caminho crítico.

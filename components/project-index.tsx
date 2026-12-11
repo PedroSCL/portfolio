@@ -27,6 +27,8 @@ export function ProjectIndex({ group, limit }: { group: ProjectGroup; limit?: nu
               <ul className="tags" aria-label="Tecnologias">{stack.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
             {details.cover && (
+              // Published covers already supply their own static URLs.
+              // eslint-disable-next-line @next/next/no-img-element
               <img className="project-cover" src={details.cover.src.startsWith("/") ? localPath(details.cover.src) : details.cover.src}
                 alt={details.cover.alt} width={640} height={360} loading="lazy" decoding="async" />
             )}

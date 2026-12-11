@@ -16,7 +16,7 @@ export default function ProjectsPage() {
     <Shell route="projetos">
       <PageIntro label="/projetos/" title="Meus projetos">{intro}</PageIntro>
       <Section id="dados" label="projetos-de-dados" title="Dados"><ProjectIndex group="data" /></Section>
-      <Section id="outros-projetos" label="outros-projetos" title="Outros projetos: IA e desenvolvimento"><ProjectIndex group="other" /></Section>
+      <Section id="outros-projetos" label="outros-projetos" title="Outros projetos:" secondLine="IA e desenvolvimento"><ProjectIndex group="other" /></Section>
       <ContactCallout />
     </Shell>
   );

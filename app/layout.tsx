@@ -42,7 +42,10 @@ const restoreTheme = `try {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang={ptBR.lang} className={`${newsreader.variable} ${sans.variable} ${sansBold.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: restoreTheme }} /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
+        <link rel="stylesheet" href={localPath("/motion.css")} media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)" />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -8,6 +8,8 @@ Valide a home e as páginas internas afetadas com Lighthouse em modo mobile, cla
 | Total Blocking Time (TBT) | ≤ 200 ms |
 | Cumulative Layout Shift (CLS) | ≤ 0,10 |
 | JavaScript inicial próprio, incluindo Next.js e React, por rota | ≤ 145 KiB gzip |
+| Aumento total de JavaScript dos efeitos por rota | ≤ 15 KiB gzip |
+| Módulo carregado após interação de ponteiro | ≤ 6 KiB gzip |
 | CSS inicial próprio por rota | ≤ 8 KiB gzip |
 | Cada imagem carregada na página | ≤ 150 KB |
 

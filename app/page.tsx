@@ -7,6 +7,8 @@ import { profile } from "@/data/portfolio";
 import { publishedProjects } from "@/data/projects";
 import { localPath, pageMetadata } from "@/data/site";
 
+const marquee = "SQL · Python · ETL · Power BI · PySpark · Qualidade de dados";
+
 export const metadata = pageMetadata("Dados, BI e Automação", undefined, "/");
 
 export default function Home() {
@@ -24,6 +26,16 @@ export default function Home() {
           </div>
         </div>
         <HeroWord />
+        <div className="hero-marquee">
+          <input id="pause-marquee" type="checkbox" aria-label="Pausar faixa de tecnologias" />
+          <div className="hero-marquee-window" aria-hidden="true">
+            <div className="hero-marquee-track">
+              <span>{marquee} · {marquee} ·</span>
+              <span>{marquee} · {marquee} ·</span>
+            </div>
+          </div>
+          <label htmlFor="pause-marquee">Pausar faixa</label>
+        </div>
       </section>
 
       <Section id="sobre" label="sobre-mim" title="Como eu trabalho">

@@ -1,8 +1,15 @@
-@import "tailwindcss" source(none);
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "../app";
 @source "../components";
 
 @layer base {
+  *, ::before, ::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  button { font: inherit; }
+  img, svg { vertical-align: middle; }
   :root {
     color-scheme: light dark;
     --paper: light-dark(#faf9f6, #191b1b);
@@ -16,6 +23,7 @@
     --rail-active: light-dark(#dae9e6, #304646);
     --serif: var(--font-newsreader), Georgia, serif;
     --sans: var(--font-dm-sans), system-ui, sans-serif;
+    --sans-bold: var(--font-dm-sans-bold), var(--sans);
     --mono: ui-monospace, monospace;
     --frame: .7rem;
     --bar: 3.4rem;
@@ -31,6 +39,12 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: .2rem; }
   h1, h2 { font-family: var(--serif); font-weight: 600; line-height: .99; letter-spacing: -.04em; text-wrap: balance; }
   h3 { color: var(--ink); font-size: 1.15rem; font-weight: 720; line-height: 1.32; }
+}
+
+:is(b, strong, h3, .button, .header-actions button, .menu-top button, .status-contact,
+  .hero-role, .text-link, .online-links a, .detail-list dt, .project-empty a) {
+  font-family: var(--sans-bold);
+  font-weight: 700;
 }
 
 .shell { width: min(100% - 2.25rem, 72rem); margin-inline: auto; }

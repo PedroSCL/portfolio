@@ -6,17 +6,27 @@ import { localPath } from "@/data/site";
 import "./globals.css";
 
 const newsreader = localFont({
-  src: "../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2",
-  weight: "600 650",
+  src: "../node_modules/@fontsource/newsreader/files/newsreader-latin-600-normal.woff2",
+  weight: "600",
   variable: "--font-newsreader",
   adjustFontFallback: "Times New Roman",
   display: "swap",
 });
 
 const sans = localFont({
-  src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
-  weight: "400 730",
+  src: "../node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2",
+  weight: "400",
   variable: "--font-dm-sans",
+  adjustFontFallback: "Arial",
+  preload: true,
+  display: "swap",
+});
+
+const sansBold = localFont({
+  src: "../node_modules/@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2",
+  weight: "700",
+  variable: "--font-dm-sans-bold",
+  preload: false,
   display: "swap",
 });
 
@@ -31,7 +41,7 @@ const restoreTheme = `try {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={ptBR.lang} className={`${newsreader.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang={ptBR.lang} className={`${newsreader.variable} ${sans.variable} ${sansBold.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: restoreTheme }} /></head>
       <body>{children}</body>
     </html>

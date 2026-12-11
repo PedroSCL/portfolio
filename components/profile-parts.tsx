@@ -4,6 +4,7 @@ import { ptBR } from "@/data/locale";
 import { profile } from "@/data/portfolio";
 import { localPath } from "@/data/site";
 import { ExternalLink } from "./ui";
+import { Spotlight } from "./spotlight";
 
 export function Portrait({ sizes = "216px" }: { sizes?: string }) {
   const { props } = getImageProps({
@@ -33,7 +34,8 @@ export function OnlineLinks() {
 
 export function ContactCallout() {
   return (
-    <section className="contact-callout" id="contato" aria-labelledby="callout-title">
+    <section className="contact-callout" id="contato" aria-labelledby="callout-title" data-spotlight="">
+      <Spotlight />
       <div>
         <p className="code-label">vamos-conversar</p>
         <h2 id="callout-title">Vamos conversar?</h2>

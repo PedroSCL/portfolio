@@ -1,5 +1,6 @@
 import { ContactCallout, OnlineLinks, Portrait } from "@/components/profile-parts";
 import { Shell } from "@/components/shell";
+import { Spotlight } from "@/components/spotlight";
 import { PageIntro, Section } from "@/components/ui";
 import { profile, skills } from "@/data/portfolio";
 import { localPath, pageMetadata } from "@/data/site";
@@ -28,7 +29,8 @@ export default function AboutPage() {
       <Section id="competencias" label="competências" title="Competências em dados">
         <dl className="detail-list">
           {skills.map((skill) => (
-            <div key={skill.title}>
+            <div key={skill.title} data-spotlight="">
+              <Spotlight />
               <dt>{skill.title}{"complementary" in skill && <span className="skill-note">Complementar</span>}</dt>
               <dd>{skill.items.join(" · ")}</dd>
             </div>

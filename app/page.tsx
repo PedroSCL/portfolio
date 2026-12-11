@@ -15,6 +15,7 @@ export default function Home() {
   return (
     <Shell route="inicio">
       <section className="hero" id="inicio" aria-labelledby="nome">
+        <span className="hero-glow" aria-hidden="true" />
         <div className="hero-content">
           <p className="code-label">/inicio/</p>
           <h1 id="nome">Oi, eu sou o Pedro<span>.</span></h1>

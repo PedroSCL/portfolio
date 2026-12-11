@@ -1,6 +1,7 @@
 import { CopyEmail } from "@/components/copy-email";
 import { Portrait, ResumeLink } from "@/components/profile-parts";
 import { Shell } from "@/components/shell";
+import { Spotlight } from "@/components/spotlight";
 import { ExternalLink, PageIntro, Section } from "@/components/ui";
 import { ptBR } from "@/data/locale";
 import { profile } from "@/data/portfolio";
@@ -13,7 +14,8 @@ export default function ContactPage() {
     <Shell route="contato">
       <PageIntro label="/contato/" title="Vamos conversar?">{ptBR.contactIntro}</PageIntro>
       <Section id="vamos-conversar" label="vamos-conversar" title="Como falar comigo">
-        <div className="contact-layout">
+        <div className="contact-layout" data-spotlight="">
+          <Spotlight />
           <div>
             <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
             <CopyEmail email={profile.email} />

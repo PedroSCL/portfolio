@@ -103,3 +103,59 @@
 :is(.text-link, .footer-links a, .online-links a, .project-empty a):is(:hover, :focus-visible)::after { transform: scaleX(1); }
 .site-rail svg { transition: transform 170ms ease; }
 .site-rail a:is(:hover, :focus-visible) svg { transform: translateY(-2px); }
+
+@supports not (animation-timeline: view()) {
+  [data-revealed] :is(.reveal-line > span, .section-content) { animation: reveal-copy 220ms ease-out; }
+  .contact-callout[data-revealed] { animation: reveal-copy 220ms ease-out; }
+}
+
+[data-spotlight], .hero { position: relative; isolation: isolate; }
+.hero { overflow: clip; }
+
+[data-spotlight] > .spotlight-layer, .hero > .hero-glow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+[data-lit] > .spotlight-layer, [data-glow] > .hero-glow { opacity: 1; }
+
+.spotlight-layer::before, .spotlight-layer > span::before, .hero-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 25rem;
+  aspect-ratio: 1;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 13%, transparent), transparent);
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) translate(-50%, -50%);
+}
+
+.spotlight-layer > span {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+  padding: 1px;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.spotlight-layer > span::before {
+  width: 16rem;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 64%, transparent), transparent);
+}
+
+.hero-glow::before {
+  width: min(70vw, 46rem);
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 14%, transparent), transparent);
+  transform: translate3d(var(--glow-x, 0px), var(--glow-y, 0px), 0) translate(-50%, -50%);
+}
+
+.button-primary { transition: translate 100ms ease-out; }
+.button-primary[data-magnetic-active]:not(:focus-visible) { translate: var(--magnet-x) var(--magnet-y); }

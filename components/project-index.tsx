@@ -3,6 +3,7 @@ import { profile } from "@/data/portfolio";
 import { publishedProjects, type ProjectGroup } from "@/data/projects";
 import { localPath } from "@/data/site";
 import { ExternalLink } from "./ui";
+import { Spotlight } from "./spotlight";
 
 export function ProjectIndex({ group, limit }: { group: ProjectGroup; limit?: number }) {
   const published = publishedProjects(group).slice(0, limit);
@@ -15,7 +16,8 @@ export function ProjectIndex({ group, limit }: { group: ProjectGroup; limit?: nu
     <ol className="project-list">
       {published.map(({ slug, title, category, stack, published: details }, index) => (
         <li key={slug}>
-          <a className="project-row" href={localPath(`/projetos/${slug}/`)}>
+          <a className="project-row" data-spotlight="" href={localPath(`/projetos/${slug}/`)}>
+            <Spotlight />
             <span className="project-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <div className="project-text">
               <p className="code-label">{category}{details.year && ` · ${details.year}`}</p>

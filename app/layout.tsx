@@ -31,8 +31,8 @@ const plex = localFont({
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const siteUrl = (process.env.SITE_URL || "https://pedroscl-portfolio.vercel.app").replace(/\/$/, "");
-const title = `Pedro Henrique Lima | ${profile.headline}`;
-const description = `${profile.name}. ${profile.headline}. Experiência com SQL, Python, SAS Guide, ETL e Power BI.`;
+const title = "Pedro Henrique Lima | Bacharel em Ciência da Computação";
+const description = `${profile.name}, bacharel em Ciência da Computação, com experiência em dados de crédito, SQL, Python e Power BI.`;
 const socialImage = {
   url: `${siteUrl}/og.png`,
   width: 1200,

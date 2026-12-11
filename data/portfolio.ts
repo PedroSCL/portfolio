@@ -4,7 +4,6 @@ export const profile = {
   surname: "da Silva Correia Lima",
   headline: "Bacharel em Ciência da Computação · Dados, BI e Automação",
   available: "Disponível para novas oportunidades",
-  quickFacts: ["Brasília, DF", "Estágio de dados no Banco do Brasil (2025–2026)", "Python, SQL e Power BI"],
   email: "pedrohenrique9353@gmail.com",
   linkedin: "https://www.linkedin.com/in/pedroscl/",
   github: "https://github.com/PedroSCL",

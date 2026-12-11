@@ -51,29 +51,25 @@ export default function Home() {
           </figure>
         </section>
 
-        <ul className="quick-facts" aria-label="Dados rápidos">
-          {profile.quickFacts.map((fact) => <li key={fact}>{fact}</li>)}
-        </ul>
-
-        <Section id="sobre" number="01" title={copy.sections.about}>
+        <Section id="sobre" title={copy.sections.about}>
           <div className="about">
             <p><strong>{profile.aboutOpening}</strong>{" "}{profile.about[0]}</p>
             <p>{profile.about[1]}</p>
           </div>
         </Section>
 
-        <Section id="competencias" number="02" title={copy.sections.skills}>
-          <dl className="skills">
+        <Section id="competencias" title={copy.sections.skills}>
+          <dl>
             {skills.map(({ title, items }) => (
-              <div key={title}>
-                <dt>{title}</dt>
+              <div className="detail-row" key={title}>
+                <dt className="detail-label">{title}</dt>
                 <dd>{items.join(" · ")}</dd>
               </div>
             ))}
           </dl>
         </Section>
 
-        <Section id="trajetoria" number="03" title={copy.sections.timeline}>
+        <Section id="trajetoria" title={copy.sections.timeline}>
           <div className="timeline-groups">
             {timeline.map(({ title, entries }) => (
               <div className="timeline-group" key={title}>
@@ -93,11 +89,11 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="projetos" number="04" title={copy.sections.projects}>
+        <Section id="projetos" title={copy.sections.projects}>
           <ProjectIndex />
         </Section>
 
-        <Section id="contato" number="05" title={copy.sections.contact}>
+        <Section id="contato" title={copy.sections.contact}>
           <p>{copy.contactIntro}</p>
           <address className="link-row mt-4 not-italic">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -109,7 +105,13 @@ export default function Home() {
 
       </main>
 
-      <footer className="site-footer shell">{profile.name}</footer>
+      <footer className="site-footer shell">
+        <p>© 2026 {profile.name}</p>
+        <div className="footer-links">
+          <a href={profile.linkedin}>LinkedIn</a>
+          <a href={profile.github}>GitHub</a>
+        </div>
+      </footer>
     </>
   );
 }

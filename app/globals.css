@@ -80,8 +80,8 @@
 .link-row .resume-link { padding: .4rem .7rem; border: 1px solid currentColor; border-radius: .3rem; text-decoration: none; }
 .link-row .resume-link:hover { text-decoration: underline; }
 .link-row .primary-link { padding: .65rem .95rem; border-color: var(--accent); background: var(--accent); color: var(--button-ink); }
-.portrait { justify-self: end; width: min(100%, 20rem); aspect-ratio: .99; position: relative; overflow: hidden; border: 1px solid var(--rule); border-radius: .55rem; background: var(--portrait-bg); }
-.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.portrait { justify-self: end; width: min(100%, 20rem); overflow: hidden; border: 1px solid var(--rule); border-radius: .55rem; background: var(--portrait-bg); }
+.portrait img { display: block; width: 100%; height: auto; }
 
 .portfolio-section { display: grid; gap: .9rem; border-block-start: 1px solid var(--rule); padding-block: clamp(1.9rem, 4.5vw, 3.6rem); }
 .section-heading { font: 600 clamp(1.9rem, 4vw, 3rem)/1.06 var(--serif); letter-spacing: -.035em; }

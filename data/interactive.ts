@@ -11,6 +11,15 @@ type Messages = {
   description: string;
   positioning: string;
   intro: string;
+  hero: {
+    roles: [string, string, string];
+    projects: string;
+    scroll: string;
+    pause: string;
+    resume: string;
+    chart: [string, string, string];
+    caption: string;
+  };
   quote: string;
   about: string[];
   work: { title: string; description: string }[];
@@ -40,6 +49,15 @@ export const messages: Record<Locale, Messages> = {
     description: "Pedro Henrique da Silva Correia Lima, bacharel em Ciência da Computação com experiência em dados de crédito, SQL, Python, pipelines ETL e Power BI.",
     positioning: "Análise de dados, BI e engenharia de dados",
     intro: "Bacharel em Ciência da Computação, com experiência em dados de crédito para pessoa física no Banco do Brasil.",
+    hero: {
+      roles: ["Análise de dados", "Business Intelligence", "Engenharia de dados"],
+      projects: "Ver projetos",
+      scroll: "Sobre mim",
+      pause: "Pausar alternância de áreas",
+      resume: "Retomar alternância de áreas",
+      chart: ["Origem", "Tratamento", "Análise"],
+      caption: "Fluxo conceitual de dados",
+    },
     quote: profile.aboutOpening,
     about: [profile.homeAbout[0], ...profile.about],
     work: [
@@ -65,6 +83,15 @@ export const messages: Record<Locale, Messages> = {
     description: "Pedro Henrique da Silva Correia Lima is a Computer Science graduate with experience in consumer credit data, SQL, Python, ETL pipelines, and Power BI.",
     positioning: "Data Analytics, BI, and Data Engineering",
     intro: "Computer Science graduate with experience working with consumer credit data at Banco do Brasil.",
+    hero: {
+      roles: ["Data Analytics", "Business Intelligence", "Data Engineering"],
+      projects: "View projects",
+      scroll: "About me",
+      pause: "Pause rotating roles",
+      resume: "Resume rotating roles",
+      chart: ["Source", "Processing", "Analysis"],
+      caption: "Conceptual data workflow",
+    },
     quote: "I like to start with the question the analysis needs to answer and check whether the data supports the answer.",
     about: [
       "I earned a bachelor’s degree in Computer Science and worked with consumer credit data in Banco do Brasil’s Retail Strategy Division.",

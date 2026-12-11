@@ -4,6 +4,7 @@ import { profile } from "@/data/portfolio";
 import { publishedProjects } from "@/data/projects";
 import { localPath } from "@/data/site";
 import { FoundationNavState } from "./foundation-nav-state";
+import { FoundationHero } from "./foundation-hero";
 import { MobileMenu } from "./mobile-menu";
 import { Portrait } from "./profile-parts";
 import { ThemeToggle } from "./theme-toggle";
@@ -73,13 +74,7 @@ export function FoundationPage({ locale }: { locale: Locale }) {
       </nav>
 
       <main id="conteudo" className="portfolio-container" tabIndex={-1}>
-        <section className="portfolio-intro" id="inicio" aria-labelledby="portfolio-name">
-          <div>
-            <p className="portfolio-positioning">{copy.positioning}</p>
-            <h1 id="portfolio-name">{profile.shortName} <span>{profile.surname}</span></h1>
-          </div>
-          <div className="portfolio-intro-aside"><p>{copy.intro}</p><p>{labels.location}</p></div>
-        </section>
+        <FoundationHero locale={locale} />
 
         <Section id="sobre" title={titles.sobre}>
           <div className="portfolio-about">

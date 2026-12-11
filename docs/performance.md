@@ -52,3 +52,18 @@ Medições no build estático local, com Chrome sem extensões e perfis Lighthou
 Acessibilidade, Boas práticas e SEO ficaram em 100 nas oito medições. O maior CLS foi de 0,0003. INP não foi medido na auditoria de navegação. JavaScript inicial em cada idioma: **135,63 KiB gzip**, incluindo Next.js e React. JavaScript próprio adiado: **0 KiB**.
 
 A primeira rodada encontrou um 404 na requisição de favicon após a separação dos layouts de idioma. A referência a `/favicon.svg` foi fixada nos dois layouts e todas as auditorias foram repetidas. A maior parte do JavaScript inicial é compartilhada pelo framework. A folga restante até 2,5 s de LCP é de cerca de 0,20 s no mobile, por isso elementos gráficos da fase seguinte devem ficar fora do caminho crítico.
+
+## Fase 2 do portfólio interativo
+
+O hero tem SVG inline renderizado no servidor, com proporção reservada e sem requisição de imagem ou fonte extra. O texto e os links aparecem no HTML com o primeiro rótulo. Os três rótulos ocupam a mesma célula de grid, mantendo a altura durante a alternância.
+
+O componente de alternância usa IntersectionObserver, preferência de movimento, visibilidade da aba e economia de dados quando o navegador oferece essa informação. O controle permite pausar manualmente. O SVG mantém sua composição estática em telas de toque e quando o visitante pede movimento reduzido. Nenhuma dependência foi adicionada.
+
+No build estático local, com Chrome sem extensões, as notas de Acessibilidade, Boas práticas e SEO foram 100 nas oito auditorias. Os pares abaixo estão na ordem **claro / escuro**.
+
+| Página | Desempenho mobile | Desempenho desktop | LCP mobile |
+| --- | ---: | ---: | ---: |
+| Português | 98 / 100 | 100 / 100 | 2,32 / 1,81 s |
+| Inglês | 98 / 98 | 100 / 100 | 2,28 / 2,29 s |
+
+O LCP no desktop ficou em aproximadamente 0,50 s. O CLS máximo foi 0,0003 e o TBT máximo foi 35 ms. O JavaScript inicial ficou em **136,12 KiB gzip** por idioma, um acréscimo de **0,49 KiB** em relação à Fase 1. JavaScript próprio adiado: **0 KiB**. INP não foi medido na auditoria de navegação.

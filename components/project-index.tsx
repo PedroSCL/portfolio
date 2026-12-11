@@ -1,41 +1,35 @@
-import { ptBR as copy } from "@/data/locale";
+import { ptBR } from "@/data/locale";
 import { profile } from "@/data/portfolio";
 import { isPublished, projects } from "@/data/projects";
+import { localPath } from "@/data/site";
 import { ExternalLink } from "./ui";
 
-export function ProjectIndex() {
-  const published = projects.filter(isPublished);
+export function ProjectIndex({ limit }: { limit?: number }) {
+  const published = projects.filter(isPublished).slice(0, limit);
 
   if (!published.length) {
-    return (
-      <div className="project-details project-empty">
-        <p>{copy.projectsComingSoon}</p>
-        <ExternalLink href={profile.github}>Ver meu perfil no GitHub</ExternalLink>
-      </div>
-    );
+    return <div className="project-empty"><p>{ptBR.projectsComingSoon}</p><ExternalLink href={profile.github}>Ver meu perfil no GitHub</ExternalLink></div>;
   }
 
   return (
-    <ul>
-      {published.map(({ slug, title, category, stack, published: details }) => (
+    <ol className="project-list">
+      {published.map(({ slug, title, category, stack, published: details }, index) => (
         <li key={slug}>
-          <article className="detail-row" id={slug}>
-            <div>
-              <h3 className="detail-label">{title}</h3>
-              <p className="project-meta">{category}{details.status && ` · ${details.status}`}{details.year && ` · ${details.year}`}</p>
-            </div>
-            <div className="project-details">
+          <a className="project-row" href={localPath(`/projetos/${slug}/`)}>
+            <span className="project-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <div className="project-text">
+              <p className="code-label">{category}{details.year && ` · ${details.year}`}</p>
+              <h3>{title}</h3>
               <p>{details.problem}</p>
-              <p>{details.takeaway}</p>
-              <p className="project-meta">{stack.join(" · ")}</p>
-              <div className="link-row">
-                <ExternalLink href={details.codeUrl} context={title}>{copy.code}</ExternalLink>
-                {details.demoUrl && <ExternalLink href={details.demoUrl} context={title}>{copy.demo}</ExternalLink>}
-              </div>
+              <ul className="tags" aria-label="Tecnologias">{stack.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
-          </article>
+            {details.cover && (
+              <img className="project-cover" src={details.cover.src.startsWith("/") ? localPath(details.cover.src) : details.cover.src}
+                alt={details.cover.alt} width={640} height={360} loading="lazy" decoding="async" />
+            )}
+          </a>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }

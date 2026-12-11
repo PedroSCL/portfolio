@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { ptBR } from "@/data/locale";
-import { profile } from "@/data/portfolio";
+import { localPath } from "@/data/site";
 import "./globals.css";
 
 const newsreader = localFont({
@@ -29,37 +29,8 @@ const plex = localFont({
   display: "optional",
 });
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const siteUrl = (process.env.SITE_URL || "https://pedroscl-portfolio.vercel.app").replace(/\/$/, "");
-const title = "Pedro Henrique Lima | Bacharel em Ciência da Computação";
-const description = `${profile.name}, bacharel em Ciência da Computação, com experiência em dados de crédito, SQL, Python e Power BI.`;
-const socialImage = {
-  url: `${siteUrl}/og.png`,
-  width: 1200,
-  height: 630,
-  alt: `${profile.name} — ${profile.headline}`,
-};
-
 export const metadata: Metadata = {
-  title,
-  description,
-  icons: { icon: `${basePath}/favicon.svg` },
-  metadataBase: new URL(siteUrl),
-  alternates: { canonical: `${siteUrl}/` },
-  openGraph: {
-    type: "website",
-    locale: ptBR.openGraphLocale,
-    title,
-    description,
-    url: `${siteUrl}/`,
-    images: [socialImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [{ url: socialImage.url, alt: socialImage.alt }],
-  },
+  icons: { icon: localPath("/favicon.svg") },
 };
 
 const restoreTheme = `try {

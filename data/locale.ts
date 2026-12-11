@@ -1,25 +1,10 @@
 export const ptBR = {
   lang: "pt-BR",
-  openGraphLocale: "pt_BR",
-  navigation: [
-    { id: "sobre", title: "Sobre" },
-    { id: "competencias", title: "Competências" },
-    { id: "trajetoria", title: "Experiência" },
-    { id: "projetos", title: "Projetos" },
-    { id: "contato", title: "Contato" },
-  ],
-  sections: {
-    about: "Sobre mim",
-    skills: "Competências",
-    projects: "Projetos",
-    timeline: "Experiência e formação",
-    contact: "Contato",
-  },
   skip: "Pular para o conteúdo",
   downloadResume: "Baixar currículo (PDF)",
   projectsComingSoon: "Estou preparando os primeiros projetos para publicar no GitHub.",
   code: "Código",
   demo: "Demo",
   theme: { light: "Modo claro", dark: "Modo escuro" },
-  contactIntro: "Busco oportunidades em engenharia de dados, análise, BI e desenvolvimento.",
+  contactIntro: "Busco oportunidades em engenharia de dados, análise de dados, BI e desenvolvimento.",
 };

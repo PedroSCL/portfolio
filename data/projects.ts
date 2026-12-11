@@ -1,7 +1,10 @@
 type ProjectDetails = {
   codeUrl: string;
   problem: string;
+  data?: string;
+  solution?: string;
   takeaway: string;
+  cover?: { src: string; alt: string };
   demoUrl?: string;
   year?: number;
   status?: string;

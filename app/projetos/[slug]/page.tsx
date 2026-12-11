@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ContactCallout } from "@/components/profile-parts";
+import { Shell } from "@/components/shell";
+import { ExternalLink, PageIntro, Section } from "@/components/ui";
+import { isPublished, projects } from "@/data/projects";
+import { localPath, pageMetadata } from "@/data/site";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  const paths = projects.filter(isPublished).map(({ slug }) => ({ slug }));
+  // A exportação exige uma entrada. Este caminho cai no 404 quando o catálogo está vazio.
+  return paths.length ? paths : [{ slug: "_sem-projetos" }];
+}
+
+async function findProject(params: Props["params"]) {
+  const { slug } = await params;
+  return projects.filter(isPublished).find((project) => project.slug === slug);
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = await findProject(params);
+  if (!project) notFound();
+  return pageMetadata(project.title, project.published.problem, `/projetos/${project.slug}/`);
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const project = await findProject(params);
+  if (!project) notFound();
+  const details = project.published;
+
+  return (
+    <Shell route="projetos" detail={project.title}>
+      <PageIntro label="estudo-de-caso" title={project.title}>{project.category}{details.year && ` · ${details.year}`}</PageIntro>
+      {details.cover && (
+        <img className="case-cover" src={details.cover.src.startsWith("/") ? localPath(details.cover.src) : details.cover.src}
+          width={960} height={540} alt={details.cover.alt} decoding="async" />
+      )}
+      <Section id="problema" label="problema" title="O problema"><p>{details.problem}</p></Section>
+      {details.data && <Section id="dados" label="dados" title="Os dados"><p>{details.data}</p></Section>}
+      {details.solution && <Section id="solucao" label="solução" title="A solução"><p>{details.solution}</p></Section>}
+      <Section id="resultado" label="resultado" title="Resultado e aprendizado"><p>{details.takeaway}</p></Section>
+      <Section id="stack" label="tecnologias" title="Tecnologias e código">
+        <ul className="tags">{project.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+        <div className="actions">
+          <ExternalLink className="button button-primary" href={details.codeUrl}>Ver repositório</ExternalLink>
+          {details.demoUrl && <ExternalLink className="button button-outline" href={details.demoUrl}>Ver demo</ExternalLink>}
+        </div>
+      </Section>
+      <ContactCallout />
+    </Shell>
+  );
+}

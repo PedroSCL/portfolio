@@ -1,116 +1,57 @@
-import Image from "next/image";
-import portrait from "@/public/img_portflolio.jpg";
+import { HeroWord } from "@/components/hero-word";
+import { ContactCallout, OnlineLinks, Portrait, ResumeLink } from "@/components/profile-parts";
 import { ProjectIndex } from "@/components/project-index";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { ExternalLink, Section } from "@/components/ui";
-import { ptBR as copy } from "@/data/locale";
-import { profile, skills, timeline } from "@/data/portfolio";
+import { Shell } from "@/components/shell";
+import { Section } from "@/components/ui";
+import { profile } from "@/data/portfolio";
+import { isPublished, projects } from "@/data/projects";
+import { localPath, pageMetadata } from "@/data/site";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const [degree, focus] = profile.headline.split(" · ");
-
-function ResumeLink({ primary = false }: { primary?: boolean }) {
-  return <a className={primary ? "resume-link primary-link" : "resume-link"} href={`${basePath}${profile.resumePath}`} download>{copy.downloadResume}</a>;
-}
+export const metadata = pageMetadata(
+  "Dados, BI e Automação",
+  `${profile.name}, bacharel em Ciência da Computação, com experiência em dados de crédito, SQL, Python e Power BI.`,
+  "/",
+);
 
 export default function Home() {
   return (
-    <>
-      <a className="skip-link" href="#conteudo">{copy.skip}</a>
-      <header className="site-header shell">
-        <a className="masthead" href="#inicio">{profile.shortName}</a>
-        <nav aria-label="Navegação principal">
-          <ul className="flex flex-wrap gap-y-1">
-            {copy.navigation.map(({ id, title }) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}
-          </ul>
-        </nav>
-        <ThemeToggle />
-      </header>
-
-      <main id="conteudo" className="shell" tabIndex={-1}>
-        <section id="inicio" className="hero" aria-labelledby="nome">
-          <div className="hero-copy">
-            <p className="availability">{profile.available}</p>
-            <h1 id="nome">{profile.shortName}{" "}<span>{profile.surname}</span></h1>
-            <p className="hero-topic">{degree}{" · "}<span>{focus}</span></p>
-            <p className="hero-intro">Trabalhei com dados de crédito para pessoa física no Banco do Brasil. Também desenvolvo aplicações full stack com TypeScript, React, Next.js e Node.js.</p>
-            <div className="link-row hero-links">
-              <ResumeLink primary />
-              <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
-              <ExternalLink href={profile.github}>GitHub</ExternalLink>
-            </div>
-          </div>
-          <figure className="portrait">
-            <Image
-              src={portrait}
-              alt={`Retrato de ${profile.shortName}`}
-              loading="eager"
-              fetchPriority="high"
-            />
-          </figure>
-        </section>
-
-        <Section id="sobre" title={copy.sections.about}>
-          <div className="about">
-            <p><strong>{profile.aboutOpening}</strong>{" "}{profile.about[0]}</p>
-            <p>{profile.about[1]}</p>
-          </div>
-        </Section>
-
-        <Section id="competencias" title={copy.sections.skills}>
-          <dl>
-            {skills.map(({ title, items }) => (
-              <div className="detail-row" key={title}>
-                <dt className="detail-label">{title}</dt>
-                <dd>{items.join(" · ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
-
-        <Section id="trajetoria" title={copy.sections.timeline}>
-          <div className="timeline-groups">
-            {timeline.map(({ title, entries }) => (
-              <div className="timeline-group" key={title}>
-                <h3>{title}</h3>
-                <ol className="timeline">
-                  {entries.map((item) => (
-                    <li key={item.title}>
-                      <h4>{item.title}</h4>
-                      <p className="timeline-detail">{item.detail}</p>
-                      <p className="timeline-period">{item.period}</p>
-                      {"description" in item && <p className="timeline-description">{item.description}</p>}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="projetos" title={copy.sections.projects}>
-          <ProjectIndex />
-        </Section>
-
-        <Section id="contato" title={copy.sections.contact}>
-          <p>{copy.contactIntro}</p>
-          <address className="link-row mt-4 not-italic">
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
-            <ExternalLink href={profile.github}>GitHub</ExternalLink>
+    <Shell route="inicio">
+      <section className="hero" id="inicio" aria-labelledby="nome">
+        <HeroWord />
+        <div className="hero-content">
+          <p className="code-label">/início/</p>
+          <h1 id="nome">Oi, eu sou o Pedro<span>.</span></h1>
+          <p className="hero-role">{profile.headline}</p>
+          <p className="lede hero-lede">{profile.aboutOpening}</p>
+          <div className="actions">
+            <a className="button button-primary" href="#sobre">Sobre mim</a>
             <ResumeLink />
-          </address>
-        </Section>
-
-      </main>
-
-      <footer className="site-footer shell">
-        <p>© 2026 {profile.name}</p>
-        <div className="footer-links">
-          <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
-          <ExternalLink href={profile.github}>GitHub</ExternalLink>
+          </div>
         </div>
-      </footer>
-    </>
+      </section>
+
+      <Section id="sobre" label="sobre-mim" title="Como eu trabalho">
+        <div className="about-grid">
+          <div className="about-copy">
+            <p>Sou bacharel em Ciência da Computação. No Banco do Brasil, trabalhei com dados de crédito para pessoa física. Também desenvolvo aplicações full stack com TypeScript, React, Next.js e Node.js.</p>
+            <a className="text-link" href={localPath("/sobre/")}>Mais sobre mim</a>
+          </div>
+          <div className="about-side">
+            <div className="profile-block"><h3 className="code-label">onde-estou</h3><p>{profile.location}</p></div>
+            <div className="profile-block"><h3 className="code-label">online</h3><OnlineLinks /></div>
+          </div>
+          <Portrait />
+        </div>
+      </Section>
+
+      {projects.some(isPublished) && (
+        <Section id="projetos" label="projetos-em-destaque" title="Projetos em destaque">
+          <ProjectIndex limit={3} />
+          <a className="text-link" href={localPath("/projetos/")}>Todos os projetos</a>
+        </Section>
+      )}
+
+      <ContactCallout />
+    </Shell>
   );
 }

@@ -3,7 +3,7 @@ export const profile = {
   shortName: "Pedro Henrique",
   surname: "da Silva Correia Lima",
   headline: "Bacharel em Ciência da Computação · Dados, BI e Automação",
-  available: "Disponível para novas oportunidades",
+  location: "Brasília, DF",
   email: "pedrohenrique9353@gmail.com",
   linkedin: "https://www.linkedin.com/in/pedroscl/",
   github: "https://github.com/PedroSCL",

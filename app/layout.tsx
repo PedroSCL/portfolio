@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { optionalEffects } from "@/data/effects";
 import { ptBR } from "@/data/locale";
 import { localPath } from "@/data/site";
 import "./globals.css";
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
         <link rel="stylesheet" href={localPath("/motion.css")} media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)" />
       </head>
-      <body>{children}</body>
+      <body data-route-fade={optionalEffects.pageTransition ? "true" : undefined}>{children}</body>
     </html>
   );
 }

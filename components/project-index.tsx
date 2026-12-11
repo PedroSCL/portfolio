@@ -1,4 +1,5 @@
 import { ptBR } from "@/data/locale";
+import { optionalEffects } from "@/data/effects";
 import { profile } from "@/data/portfolio";
 import { publishedProjects, type ProjectGroup } from "@/data/projects";
 import { localPath } from "@/data/site";
@@ -16,7 +17,7 @@ export function ProjectIndex({ group, limit }: { group: ProjectGroup; limit?: nu
     <ol className="project-list">
       {published.map(({ slug, title, category, stack, published: details }, index) => (
         <li key={slug}>
-          <a className="project-row" data-spotlight="" href={localPath(`/projetos/${slug}/`)}>
+          <a className="project-row" data-spotlight="" data-tilt={optionalEffects.tilt ? "" : undefined} href={localPath(`/projetos/${slug}/`)}>
             <Spotlight />
             <span className="project-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <div className="project-text">

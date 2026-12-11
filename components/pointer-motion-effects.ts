@@ -1,3 +1,5 @@
+import { optionalEffects } from "@/data/effects";
+
 type Point = { x: number; y: number };
 
 function position(element: HTMLElement, xName: string, yName: string, point: Point) {
@@ -25,22 +27,31 @@ function revealWithoutScrollTimeline() {
 export function startPointerMotion(initialEvent: PointerEvent) {
   const hero = document.querySelector<HTMLElement>(".hero");
   const observer = revealWithoutScrollTimeline();
+  const orbit = optionalEffects.cursor ? document.createElement("span") : null;
+  if (orbit) {
+    orbit.className = "pointer-orbit";
+    orbit.setAttribute("aria-hidden", "true");
+    document.body.append(orbit);
+  }
   let glow: Point | undefined;
-  let pending: PointerEvent | undefined;
+  let pending: Point | undefined;
   let frame = 0;
   let spotlight: HTMLElement | null = null;
   let button: HTMLElement | null = null;
+  let tilt: HTMLElement | null = null;
   let magnet = { x: 0, y: 0 };
 
   function render() {
     frame = 0;
     if (!pending) return;
-    const { clientX, clientY, target } = pending;
-    const element = target instanceof Element ? target : null;
+    const { x: clientX, y: clientY } = pending;
+    const element = document.elementFromPoint(clientX, clientY);
     const nextSpotlight = element?.closest<HTMLElement>("[data-spotlight]") ?? null;
     const nextButton = element?.closest<HTMLElement>(".button-primary") ?? null;
+    const nextTilt = optionalEffects.tilt ? element?.closest<HTMLElement>("[data-tilt]") ?? null : null;
     const spotlightRect = nextSpotlight?.getBoundingClientRect();
     const buttonRect = nextButton?.getBoundingClientRect();
+    const tiltRect = nextTilt === nextSpotlight ? spotlightRect : nextTilt?.getBoundingClientRect();
     const heroRect = hero && hero.contains(element) ? hero.getBoundingClientRect() : null;
 
     if (spotlight !== nextSpotlight && spotlight) delete spotlight.dataset.lit;
@@ -64,6 +75,24 @@ export function startPointerMotion(initialEvent: PointerEvent) {
       button.dataset.magneticActive = "";
     }
 
+    if (tilt !== nextTilt && tilt) delete tilt.dataset.tilted;
+    tilt = nextTilt;
+    if (tilt && tiltRect?.width && tiltRect.height) {
+      const x = (clientX - tiltRect.left) * 2 / tiltRect.width - 1;
+      const y = (clientY - tiltRect.top) * 2 / tiltRect.height - 1;
+      const scale = 4 / Math.max(1, Math.hypot(x, y));
+      tilt.style.setProperty("--tilt-x", `${(-y * scale).toFixed(2)}deg`);
+      tilt.style.setProperty("--tilt-y", `${(x * scale).toFixed(2)}deg`);
+      if (tilt !== spotlight) position(tilt, "--mx", "--my", { x: clientX - tiltRect.left, y: clientY - tiltRect.top });
+      tilt.dataset.tilted = "";
+    }
+
+    if (orbit) {
+      position(orbit, "--cursor-x", "--cursor-y", { x: clientX, y: clientY });
+      orbit.dataset.visible = "";
+      orbit.toggleAttribute("data-interactive", Boolean(element?.closest("a[href], button, label")));
+    }
+
     if (!hero || !heroRect) {
       if (hero) delete hero.dataset.glow;
       glow = undefined;
@@ -80,9 +109,16 @@ export function startPointerMotion(initialEvent: PointerEvent) {
   }
 
   function move(event: PointerEvent) {
-    if (event.pointerType === "touch") return;
-    pending = event;
-    if (!frame) frame = requestAnimationFrame(render);
+    if (event.pointerType === "touch") {
+      clear();
+      return;
+    }
+    pending = { x: event.clientX, y: event.clientY };
+    schedule();
+  }
+
+  function schedule() {
+    if (pending && !frame) frame = requestAnimationFrame(render);
   }
 
   function clear() {
@@ -93,23 +129,27 @@ export function startPointerMotion(initialEvent: PointerEvent) {
     if (hero) delete hero.dataset.glow;
     if (spotlight) delete spotlight.dataset.lit;
     if (button) delete button.dataset.magneticActive;
+    if (tilt) delete tilt.dataset.tilted;
+    if (orbit) delete orbit.dataset.visible;
     spotlight = null;
     button = null;
+    tilt = null;
     magnet = { x: 0, y: 0 };
   }
 
   move(initialEvent);
   window.addEventListener("pointermove", move, { passive: true });
   window.addEventListener("blur", clear);
-  window.addEventListener("scroll", clear, { passive: true });
+  window.addEventListener("scroll", schedule, { passive: true });
   document.documentElement.addEventListener("pointerleave", clear, { passive: true });
   return () => {
     clear();
+    orbit?.remove();
     observer?.disconnect();
     document.querySelectorAll("[data-revealed]").forEach((element) => element.removeAttribute("data-revealed"));
     window.removeEventListener("pointermove", move);
     window.removeEventListener("blur", clear);
-    window.removeEventListener("scroll", clear);
+    window.removeEventListener("scroll", schedule);
     document.documentElement.removeEventListener("pointerleave", clear);
   };
 }

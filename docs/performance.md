@@ -25,6 +25,10 @@ npm run start
 
 Mantenha imagens fora da dobra com carga preguiçosa e dimensões reservadas. Dê prioridade a uma imagem apenas quando ela for o elemento de LCP. O build gera variantes WebP do retrato a partir do JPEG original. As fontes latinas são locais e o título tem preload.
 
-Antes de acrescentar um efeito, registre seu custo em bytes e tempo de execução. Preserve os limites em ambos os temas, respeite `prefers-reduced-motion` e limite as animações a transformações e opacidade. Evite scripts de animação no carregamento inicial. A palavra decorativa da home usa SVG e CSS.
+Antes de acrescentar um efeito, registre seu custo em bytes e tempo de execução. Preserve os limites em ambos os temas, respeite `prefers-reduced-motion` e limite as animações a transformações e opacidade. Interrompa a sequência de mudanças se Performance cair abaixo de 95 no teste mobile local. A palavra decorativa da home usa SVG e CSS.
+
+A folha de movimento só é aplicada em dispositivos com ponteiro preciso, hover e movimento reduzido desativado. Neles, o primeiro movimento elegível carrega o único módulo de ponteiro. Quando o navegador não oferece `view()`, esse módulo usa IntersectionObserver. Sem JavaScript, as seções continuam visíveis. A faixa da home tem um controle de pausa acessível pelo teclado.
+
+Cursor adicional, inclinação e transição curta de entrada têm controles independentes em [data/effects.ts](../data/effects.ts). Alterar uma opção requer um novo build. O cursor nativo continua disponível.
 
 O preview autenticado da Vercel pode responder com `X-Robots-Tag: noindex`. Registre essa diretiva à parte e use o build local para verificar as auditorias de SEO que dependem da indexação.

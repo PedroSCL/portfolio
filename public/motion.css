@@ -2,6 +2,7 @@
   display: flex;
   align-items: center;
   gap: .7rem;
+  min-width: 0;
   color: var(--muted);
   font: .8125rem/1.45 var(--mono);
 }
@@ -86,7 +87,7 @@
 }
 
 @keyframes reveal-title { from { transform: translateY(.44em); opacity: .68; } }
-@keyframes reveal-copy { from { transform: translateY(.65rem); opacity: .84; } }
+@keyframes reveal-copy { from { transform: translateY(.65rem); opacity: .94; } }
 
 :is(.text-link, .footer-links a, .online-links a, .project-empty a) { position: relative; }
 :is(.text-link, .footer-links a, .online-links a, .project-empty a)::after {
@@ -110,7 +111,7 @@
 }
 
 [data-spotlight], .hero { position: relative; isolation: isolate; }
-.hero { overflow: clip; }
+.hero { grid-template-columns: minmax(0, 1fr); overflow: clip; }
 
 [data-spotlight] > .spotlight-layer, .hero > .hero-glow {
   display: block;
@@ -159,3 +160,58 @@
 
 .button-primary { transition: translate 100ms ease-out; }
 .button-primary[data-magnetic-active]:not(:focus-visible) { translate: var(--magnet-x) var(--magnet-y); }
+
+body > .pointer-orbit {
+  display: block;
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 25;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  color: var(--accent);
+  opacity: 0;
+  transform: translate3d(var(--cursor-x, 0px), var(--cursor-y, 0px), 0) translate(-50%, -50%);
+  transition: opacity 120ms ease-out;
+}
+
+.pointer-orbit[data-visible] { opacity: .65; }
+.pointer-orbit::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: transform 140ms ease-out;
+}
+.pointer-orbit[data-interactive]::before { transform: scale(1.6); }
+
+[data-tilt] { transition: transform 160ms ease-out; }
+[data-tilted]:not(:focus-visible) {
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+}
+
+.portrait-stage > .portrait-specular {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.portrait-stage[data-tilted] > .portrait-specular { opacity: 1; }
+.portrait-specular::before {
+  position: absolute;
+  content: "";
+  inset: 0 auto auto 0;
+  width: 12rem;
+  aspect-ratio: 1;
+  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--accent) 24%, transparent), transparent);
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) translate(-50%, -50%);
+}
+
+[data-route-fade] > main { animation: route-appear 180ms ease-out; }
+@keyframes route-appear { from { opacity: .93; transform: translateY(3px); } }

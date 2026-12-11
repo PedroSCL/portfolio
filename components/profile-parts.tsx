@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
 import portrait from "@/public/img_portflolio.jpg";
+import { optionalEffects } from "@/data/effects";
 import { ptBR } from "@/data/locale";
 import { profile } from "@/data/portfolio";
 import { localPath } from "@/data/site";
@@ -15,7 +16,12 @@ export function Portrait({ sizes = "216px" }: { sizes?: string }) {
     loading: "lazy",
     loader: ({ src, width }) => localPath(`/optimized/portrait-${width}.webp?v=${src.split("/").pop()}`),
   });
-  return <img {...props} />;
+  return (
+    <div className="portrait-stage" data-tilt={optionalEffects.tilt ? "" : undefined}>
+      <img {...props} />
+      {optionalEffects.tilt && <span className="portrait-specular" aria-hidden="true" />}
+    </div>
+  );
 }
 
 export function ResumeLink({ className = "button button-outline" }: { className?: string }) {

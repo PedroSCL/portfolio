@@ -1,8 +1,8 @@
-import { Home } from "../page-content";
+import { Notebook } from "../notebook";
 import { metadataFor } from "../metadata";
 
 export const metadata = metadataFor("en");
 
 export default function Page() {
-  return <Home locale="en" />;
+  return <Notebook locale="en" />;
 }

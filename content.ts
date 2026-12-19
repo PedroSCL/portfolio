@@ -10,7 +10,7 @@ export const links = {
 export type Locale = "pt" | "en";
 
 type Job = { when: string; role: string; where: string; text: string };
-type Project = { name: string; url: string; text: string; stack: string };
+type Project = { name: string; tagline: string; url: string; text: string; stack: string };
 
 type Copy = {
   lang: string;
@@ -19,6 +19,13 @@ type Copy = {
   greeting: string;
   name: string;
   photoCaption: string;
+  // O que aparece quando alguém vira a polaroid.
+  photoBack: string;
+  tabs: { about: string; work: string; projects: string; tools: string };
+  openCard: string;
+  closeCard: string;
+  codeLink: string;
+  flipHint: string;
   // Trechos entre [[ e ]] aparecem com marca-texto laranja.
   intro: string[];
   linkLabels: { email: string; resume: string; other: string; otherHref: string };
@@ -46,6 +53,12 @@ export const copy: Record<Locale, Copy> = {
     greeting: "oi, eu sou o",
     name: "Pedro Henrique",
     photoCaption: "Brasília, 2026",
+    photoBack: "se você chegou até aqui, me manda um oi :)",
+    tabs: { about: "sobre", work: "trabalho", projects: "projetos", tools: "ferramentas" },
+    openCard: "abrir",
+    closeCard: "fechar",
+    codeLink: "ver o código",
+    flipHint: "clique para virar",
     intro: [
       "Me formei em Ciência da Computação na UCB e trabalho com dados. Passei os últimos vinte meses como estagiário no Banco do Brasil, na Diretoria Estratégica de Varejo, mexendo com dados de crédito para pessoa física: muita consulta SQL, tratamento em Python e SAS, e painéis em Power BI para o pessoal de negócio acompanhar captação, retenção e rentabilidade de clientes.",
       "A parte que eu mais gostei foi a que vinha antes do painel: [[descobrir de onde cada número vinha e por que duas bases não batiam]], e deixar isso documentado para o próximo. Por isso agora estou indo para o lado de engenharia de dados.",
@@ -78,12 +91,14 @@ export const copy: Record<Locale, Copy> = {
     projects: [
       {
         name: "Tradutor de Libras",
+        tagline: "Libras vira texto e voz, pela webcam",
         url: "https://github.com/PedroSCL/IA_Tradutor_Libras",
         text: "Reconhece 11 sinais de Libras pela webcam, em tempo real, e transforma em texto e áudio. MediaPipe extrai os pontos da mão e uma LSTM classifica a sequência.",
         stack: "Python, OpenCV, MediaPipe, LSTM",
       },
       {
         name: "Fixsi",
+        tagline: "Um marketplace de serviços e aluguel de equipamentos",
         url: "https://github.com/PedroSCL/Fixsi",
         text: "Marketplace que liga clientes a prestadores de serviço e a quem aluga equipamento. Tem API REST, banco modelado do zero, autenticação e chat em tempo real.",
         stack: "TypeScript, React, Next.js, PostgreSQL",
@@ -107,6 +122,12 @@ export const copy: Record<Locale, Copy> = {
     greeting: "hi, I'm",
     name: "Pedro Henrique",
     photoCaption: "Brasília, 2026",
+    photoBack: "if you made it this far, say hi :)",
+    tabs: { about: "about", work: "work", projects: "projects", tools: "tools" },
+    openCard: "open",
+    closeCard: "close",
+    codeLink: "see the code",
+    flipHint: "click to flip",
     intro: [
       "I have a degree in Computer Science from UCB and I work with data. For the last twenty months I was a data intern at Banco do Brasil, in the retail strategy team, working with consumer credit data: lots of SQL, cleaning data in Python and SAS, and Power BI dashboards that the business side used to follow customer acquisition, retention and profitability.",
       "The part I liked most came before the dashboard: [[finding out where each number came from and why two tables didn't match]], and writing it down for the next person. That's why I'm moving towards data engineering.",
@@ -139,12 +160,14 @@ export const copy: Record<Locale, Copy> = {
     projects: [
       {
         name: "Libras translator",
+        tagline: "Sign language to text and speech, from a webcam",
         url: "https://github.com/PedroSCL/IA_Tradutor_Libras",
         text: "Recognises 11 signs of Brazilian Sign Language from a webcam in real time and turns them into text and speech. MediaPipe extracts hand landmarks and an LSTM classifies the sequence.",
         stack: "Python, OpenCV, MediaPipe, LSTM",
       },
       {
         name: "Fixsi",
+        tagline: "A marketplace for services and equipment rental",
         url: "https://github.com/PedroSCL/Fixsi",
         text: "A marketplace connecting customers with service providers and equipment rentals. It has a REST API, a database modelled from scratch, authentication and real-time chat.",
         stack: "TypeScript, React, Next.js, PostgreSQL",

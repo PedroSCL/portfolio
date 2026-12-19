@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fdfcf9;
+  --text: #222;
+  --soft: #666;
+  --line: #e4e1da;
+  --link: #1f4fa8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616;
+    --text: #e6e4df;
+    --soft: #9a9892;
+    --line: #2e2d2a;
+    --link: #8fb0ef;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+main {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 4rem;
+}
+
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+p { margin: 0 0 1rem; }
+
+.top {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin: 0 0 .3rem;
+}
+
+.links { margin: 0; font-size: .95rem; }
+.links a { margin-right: .85rem; white-space: nowrap; }
+
+section {
+  margin-top: 2.6rem;
+}
+
+h2 {
+  font-size: 1.05rem;
+  margin: 0 0 1rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h2 small {
+  font-weight: normal;
+  font-size: .85rem;
+  color: var(--soft);
+  margin-left: .4rem;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+ul { padding-left: 1.2rem; margin: 0; }
+li { margin-bottom: .4rem; }
+
+.entry {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.when, .where, .stack, .note, footer { color: var(--soft); }
+.when { font-size: .9rem; padding-top: .1rem; font-variant-numeric: tabular-nums; }
+.where { margin-bottom: .35rem; font-size: .95rem; }
+.note { font-size: .95rem; }
+
+.project { margin-bottom: 1.5rem; }
+.project h3 { margin-bottom: .2rem; }
+.project p { margin-bottom: .3rem; }
+.stack { font-size: .9rem; }
+
+.tools div { margin-bottom: .6rem; }
+.tools dt { font-weight: 600; }
+.tools dd { margin: 0; }
+
+footer {
+  margin-top: 3.5rem;
+  font-size: .85rem;
+}
+
+@media (max-width: 560px) {
+  main { padding-top: 2rem; }
+  .entry { grid-template-columns: 1fr; gap: .2rem; }
+}

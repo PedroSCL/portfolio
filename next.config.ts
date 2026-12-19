@@ -4,28 +4,28 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const imageSizes = [120, 180, 240];
-const deviceSizes = [360, 540, 720];
-
-async function preparePortrait() {
+// Recorta o rosto da foto original e gera duas versões pequenas em WebP.
+async function preparePhoto() {
   const source = path.join(process.cwd(), "public", "img_portflolio.jpg");
-  const destination = path.join(process.cwd(), "public", "optimized");
-  await mkdir(destination, { recursive: true });
-  await Promise.all([...imageSizes, ...deviceSizes].map((width) =>
-    sharp(source).rotate().resize({ width }).webp({ quality: 76 })
-      .toFile(path.join(destination, `portrait-${width}.webp`)),
+  const out = path.join(process.cwd(), "public", "optimized");
+  await mkdir(out, { recursive: true });
+  await Promise.all([160, 320].map((size) =>
+    sharp(source)
+      .extract({ left: 175, top: 20, width: 470, height: 470 })
+      .resize(size, size)
+      .webp({ quality: 80 })
+      .toFile(path.join(out, `me-${size}.webp`)),
   ));
 }
 
 export default async function config(phase: string): Promise<NextConfig> {
   if (phase === PHASE_PRODUCTION_BUILD || phase === PHASE_DEVELOPMENT_SERVER) {
-    await preparePortrait();
+    await preparePhoto();
   }
   return {
-    output: process.env.PORTFOLIO_NEXT_START === "1" ? undefined : "export",
+    output: "export",
     basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
     trailingSlash: true,
-    images: { imageSizes, deviceSizes },
     poweredByHeader: false,
   };
 }

@@ -1,8 +1,8 @@
-import { FoundationPage } from "@/components/foundation-page";
-import { foundationMetadata } from "@/data/interactive";
+import { Home } from "../page-content";
+import { metadataFor } from "../metadata";
 
-export const metadata = foundationMetadata("pt");
+export const metadata = metadataFor("pt");
 
-export default function PortugueseHome() {
-  return <FoundationPage locale="pt" />;
+export default function Page() {
+  return <Home locale="pt" />;
 }

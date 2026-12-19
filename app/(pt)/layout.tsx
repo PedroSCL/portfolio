@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
-import { PortfolioDocument, portfolioDocumentMetadata } from "@/components/portfolio-document";
-
-export const metadata = portfolioDocumentMetadata;
+import { copy } from "@/content";
+import "../style.css";
 
 export default function PortugueseLayout({ children }: { children: ReactNode }) {
-  return <PortfolioDocument lang="pt-BR">{children}</PortfolioDocument>;
+  return (
+    <html lang={copy.pt.lang}>
+      <body>{children}</body>
+    </html>
+  );
 }

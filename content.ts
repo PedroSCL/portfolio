@@ -16,7 +16,10 @@ type Copy = {
   lang: string;
   title: string;
   description: string;
+  greeting: string;
   name: string;
+  photoCaption: string;
+  // Trechos entre [[ e ]] aparecem com marca-texto laranja.
   intro: string[];
   linkLabels: { email: string; resume: string; other: string; otherHref: string };
   nowTitle: string;
@@ -37,21 +40,22 @@ type Copy = {
 export const copy: Record<Locale, Copy> = {
   pt: {
     lang: "pt-BR",
-    title: "Pedro Henrique — dados",
+    title: "Pedro Henrique, dados",
     description:
       "Pedro Henrique, de Brasília. Trabalho com dados: SQL, Python e Power BI. Passei um ano e meio no Banco do Brasil analisando crédito para pessoa física.",
+    greeting: "oi, eu sou o",
     name: "Pedro Henrique",
+    photoCaption: "Brasília, 2026",
     intro: [
-      "Oi! Sou o Pedro, de Brasília. Me formei em Ciência da Computação na UCB e trabalho com dados.",
-      "Passei os últimos vinte meses como estagiário no Banco do Brasil, na Diretoria Estratégica de Varejo, mexendo com dados de crédito para pessoa física: muita consulta SQL, tratamento em Python e SAS, e painéis em Power BI para o pessoal de negócio acompanhar captação, retenção e rentabilidade de clientes.",
-      "A parte que eu mais gostei foi a que vinha antes do painel: descobrir de onde cada número vinha, por que duas bases não batiam e deixar isso documentado para o próximo. Por isso agora estou indo para o lado de engenharia de dados.",
+      "Me formei em Ciência da Computação na UCB e trabalho com dados. Passei os últimos vinte meses como estagiário no Banco do Brasil, na Diretoria Estratégica de Varejo, mexendo com dados de crédito para pessoa física: muita consulta SQL, tratamento em Python e SAS, e painéis em Power BI para o pessoal de negócio acompanhar captação, retenção e rentabilidade de clientes.",
+      "A parte que eu mais gostei foi a que vinha antes do painel: [[descobrir de onde cada número vinha e por que duas bases não batiam]], e deixar isso documentado para o próximo. Por isso agora estou indo para o lado de engenharia de dados.",
     ],
     linkLabels: { email: "e-mail", resume: "currículo (PDF)", other: "English", otherHref: "/en/" },
-    nowTitle: "Agora",
+    nowTitle: "agora",
     nowUpdated: "dezembro de 2026",
     now: [
-      "Procurando vaga de analista ou engenheiro de dados júnior, em Brasília ou remoto.",
-      "Estudando PySpark e Databricks (Community Edition) e montando um lakehouse pequeno com dados públicos para praticar.",
+      "procurando vaga júnior em dados (Brasília ou remoto)",
+      "aprendendo PySpark e Databricks",
     ],
     workTitle: "Onde trabalhei",
     jobs: [
@@ -68,7 +72,7 @@ export const copy: Record<Locale, Copy> = {
         text: "Help desk e suporte aos usuários do SAP.",
       },
     ],
-    projectsTitle: "Projetos",
+    projectsTitle: "Coisas que eu fiz",
     projectsNote:
       "Os projetos de dados do banco não podem sair de lá, então os que estão aqui são da faculdade. Os de dados com código aberto estão a caminho.",
     projects: [
@@ -93,25 +97,26 @@ export const copy: Record<Locale, Copy> = {
     ],
     educationTitle: "Formação",
     education: "Bacharelado em Ciência da Computação, Universidade Católica de Brasília, concluído em 2026.",
-    footer: "Atualizado em dezembro de 2026.",
+    footer: "Escrito por mim. Atualizado em dezembro de 2026.",
   },
   en: {
     lang: "en",
-    title: "Pedro Henrique — data",
+    title: "Pedro Henrique, data",
     description:
       "Pedro Henrique, from Brasília, Brazil. I work with data: SQL, Python and Power BI. I spent a year and a half at Banco do Brasil analysing consumer credit.",
+    greeting: "hi, I'm",
     name: "Pedro Henrique",
+    photoCaption: "Brasília, 2026",
     intro: [
-      "Hi! I'm Pedro, from Brasília, Brazil. I have a degree in Computer Science from UCB and I work with data.",
-      "For the last twenty months I was a data intern at Banco do Brasil, in the retail strategy team, working with consumer credit data: lots of SQL, cleaning data in Python and SAS, and Power BI dashboards that the business side used to follow customer acquisition, retention and profitability.",
-      "The part I liked most came before the dashboard: finding out where each number came from, why two tables didn't match, and writing it down for the next person. That's why I'm moving towards data engineering.",
+      "I have a degree in Computer Science from UCB and I work with data. For the last twenty months I was a data intern at Banco do Brasil, in the retail strategy team, working with consumer credit data: lots of SQL, cleaning data in Python and SAS, and Power BI dashboards that the business side used to follow customer acquisition, retention and profitability.",
+      "The part I liked most came before the dashboard: [[finding out where each number came from and why two tables didn't match]], and writing it down for the next person. That's why I'm moving towards data engineering.",
     ],
     linkLabels: { email: "email", resume: "résumé (PDF, Portuguese)", other: "Português", otherHref: "/" },
-    nowTitle: "Now",
+    nowTitle: "now",
     nowUpdated: "December 2026",
     now: [
-      "Looking for a junior data analyst or data engineer role, in Brasília or remote.",
-      "Learning PySpark and Databricks (Community Edition) by building a small lakehouse on Brazilian open data.",
+      "looking for a junior data role (Brasília or remote)",
+      "learning PySpark and Databricks",
     ],
     workTitle: "Work",
     jobs: [
@@ -128,7 +133,7 @@ export const copy: Record<Locale, Copy> = {
         text: "Help desk and SAP user support.",
       },
     ],
-    projectsTitle: "Projects",
+    projectsTitle: "Things I made",
     projectsNote:
       "The data work from the bank can't leave the bank, so the projects here are from university. Open-source data projects are on the way.",
     projects: [
@@ -153,6 +158,6 @@ export const copy: Record<Locale, Copy> = {
     ],
     educationTitle: "Education",
     education: "BSc in Computer Science, Universidade Católica de Brasília, 2026.",
-    footer: "Last updated December 2026.",
+    footer: "Written by me. Last updated December 2026.",
   },
 };

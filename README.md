@@ -2,7 +2,7 @@
 
 Meu site pessoal. Uma página só, em português (`/`) e inglês (`/en/`).
 
-Feito com Next.js exportado como site estático. Sem framework de CSS: o estilo inteiro está em `app/style.css`.
+Feito com Next.js exportado como site estático. Sem framework de CSS: o estilo inteiro está em `app/style.css` e as fontes (Fraunces e Kalam) em `app/fonts.ts`.
 
 ## Rodar
 

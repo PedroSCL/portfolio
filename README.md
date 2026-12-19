@@ -1,49 +1,24 @@
-# Portfólio de Pedro Henrique
+# Portfólio
 
-Site de uma página em português, feito com Next.js App Router, TypeScript e Tailwind CSS. O build gera arquivos estáticos em `out/`.
+Meu site pessoal. Uma página só, em português (`/`) e inglês (`/en/`).
 
-## Rodar localmente
+Feito com Next.js exportado como site estático. Sem framework de CSS: o estilo inteiro está em `app/style.css` e as fontes (Fraunces e Kalam) em `app/fonts.ts`.
 
-Com Node.js 22 ou superior, execute na raiz do repositório:
+## Rodar
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Abra [localhost:3000](http://localhost:3000). Use `npm run typecheck` para verificar TypeScript e `npm run build` para gerar a versão estática. Para testar essa versão localmente, execute `npx serve out` e abra o endereço exibido no terminal.
+`npm run build` gera o site em `out/`.
 
-## Editar o conteúdo
+## Editar
 
-- Em [data/portfolio.ts](data/portfolio.ts), edite a apresentação, os links, as competências e a trajetória. A lista de informações pendentes fica no [TODO.md](TODO.md).
-- Em [data/projects.ts](data/projects.ts), preencha `published` somente para um projeto com repositório público. Informe `codeUrl`, `problem` e `takeaway`. Você pode também informar `year`, `status` e `demoUrl`. Os demais projetos aparecem em uma linha de desenvolvimento.
-- Para atualizar o currículo, substitua `public/curriculo.pdf`. Os dois botões já apontam para esse arquivo.
-- Para trocar o retrato, substitua `public/img_portflolio.jpg`. O Next.js detecta as dimensões e gera uma nova URL quando o conteúdo da imagem muda. Se mudar o nome, ajuste o import em `app/page.tsx`.
-- Os rótulos em português ficam em [data/locale.ts](data/locale.ts). Os metadados ficam em `app/layout.tsx` e a imagem de compartilhamento, de 1200 × 630, em `public/og.png`. Para adicionar inglês, crie um dicionário e versões traduzidas dos dados, reutilize os componentes em uma rota estática `/en/` e ajuste o idioma e os metadados por rota.
-- As cores de ambos os temas ficam em [app/globals.css](app/globals.css). Newsreader, DM Sans e IBM Plex Mono vêm do Fontsource e são servidas localmente por `next/font/local`.
+- Texto: `content.ts`. A página só lê esse arquivo.
+- Foto: troque `public/img_portflolio.jpg`. O recorte do rosto fica em `next.config.ts`.
+- Currículo: troque `public/curriculo.pdf`.
 
-## Publicar na Vercel
+## Publicar
 
-Na conta pessoal, importe o repositório como um projeto Next.js no plano Hobby, ou faça a configuração inicial do projeto pelo terminal:
-
-```sh
-npx vercel
-npx vercel --prod
-```
-
-Abra a URL `vercel.app` indicada pela Vercel. Para definir explicitamente a URL canônica e o link de compartilhamento, configure `SITE_URL` com a URL pública e execute um novo deploy. A URL de produção fornecida pela Vercel é usada como alternativa. Deixe `NEXT_PUBLIC_BASE_PATH` vazio. [Documentação da Vercel CLI](https://vercel.com/docs/cli/deploy)
-
-## Publicar no GitHub Pages
-
-Crie um repositório público no GitHub e envie os arquivos. Use o nome correto do repositório e da sua branch nos comandos:
-
-```sh
-git add .
-git commit -m "Cria portfólio profissional"
-git remote add origin https://github.com/PedroSCL/NOME-DO-REPOSITORIO.git
-git push -u origin HEAD
-```
-
-Em **Settings → Pages → Build and deployment**, selecione **GitHub Actions**. Em **Actions → Publicar no GitHub Pages**, selecione **Run workflow** e escolha a branch enviada. Repita o despacho após mudanças que quiser publicar. Se já houver um remoto, use o existente e pule o comando `git remote add`. O workflow usa a URL e o subcaminho fornecidos pelo Pages para configurar o build. [Documentação de workflows do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
-
-Depois de publicar, confira os links e execute o Lighthouse no Chrome DevTools, em modo Mobile, usando a URL pública. Verifique Performance, Acessibilidade e SEO.
+Vercel: importe o repositório como projeto Next.js. GitHub Pages: rode o workflow "Publicar no GitHub Pages" em Actions.

@@ -2,6 +2,7 @@ node_modules/
 .next/
 .qa-tools/
 out/
+public/optimized/
 .vercel/
 next-env.d.ts
 *.tsbuildinfo

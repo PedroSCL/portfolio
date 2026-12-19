@@ -1,0 +1,178 @@
+:root {
+  --paper: #fdfbf7;
+  --ink: #2a221b;
+  --soft: #857a6f;
+  --orange: #e8590c;
+  --highlight: #ffd9bf;
+  --rule: #efe7dc;
+  --postit: #fff3ea;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.65 var(--font-serif), Georgia, serif;
+}
+
+a { color: var(--orange); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2.5px; }
+
+.hand { font-family: var(--font-hand), cursive; color: var(--orange); }
+
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 28px 80px;
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  column-gap: 56px;
+}
+
+header {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  gap: 56px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: clamp(46px, 7vw, 84px);
+  line-height: .95;
+  letter-spacing: -.02em;
+  font-variation-settings: "opsz" 144;
+}
+
+.greeting {
+  display: block;
+  font-size: .42em;
+  font-weight: 400;
+  letter-spacing: 0;
+  transform: rotate(-2deg);
+  transform-origin: left;
+  margin-bottom: 6px;
+}
+
+.polaroid {
+  justify-self: end;
+  width: 200px;
+  background: #fff;
+  padding: 10px 10px 38px;
+  box-shadow: 0 1px 3px rgb(60 40 20 / .15), 0 8px 22px rgb(60 40 20 / .08);
+  transform: rotate(3deg);
+  position: relative;
+}
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  background: rgb(240 140 80 / .45);
+  transform: rotate(-4deg);
+}
+
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+
+.polaroid figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  text-align: center;
+  font-size: 17px;
+}
+
+main p { margin-bottom: 18px; }
+
+mark {
+  background: linear-gradient(100deg, transparent 1%, var(--highlight) 3%, var(--highlight) 97%, transparent 99%);
+  color: inherit;
+  padding: 0 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 28px;
+  margin: 54px 0 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  border-bottom: 2px solid var(--orange);
+  transform: translateY(-6px);
+}
+
+h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+
+.meta { color: var(--soft); font-size: 15px; font-style: italic; }
+
+.job { margin-bottom: 22px; }
+.job .meta { margin-bottom: 4px; }
+
+.aside-note { color: var(--soft); font-size: 16px; }
+
+.project { padding: 16px 0; border-bottom: 1px dashed var(--rule); }
+.project:last-child { border-bottom: 0; }
+.project h3 { font-size: 22px; }
+.project p { margin-bottom: 4px; }
+
+aside { padding-top: 6px; }
+
+.note {
+  font-family: var(--font-hand), cursive;
+  font-size: 18px;
+  line-height: 1.4;
+  background: var(--postit);
+  padding: 16px 16px 18px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 6px rgb(60 40 20 / .08);
+  margin-bottom: 34px;
+}
+
+.note b { display: block; color: var(--orange); font-size: 21px; margin-bottom: 4px; }
+.note ul { padding-left: 18px; }
+.note li { margin-bottom: 4px; }
+
+.links { list-style: none; padding: 0; font-size: 16px; }
+.links li { padding: 6px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+
+h2.small { font-size: 19px; margin: 34px 0 10px; }
+h2.small::after { border-bottom-width: 1.5px; transform: translateY(-4px); }
+
+.tools { font-size: 15px; line-height: 1.5; }
+.tools div { margin-bottom: 10px; }
+.tools dt { font-weight: 600; }
+.tools dd { margin: 0; color: #4d433a; }
+
+.edu { font-size: 15px; line-height: 1.5; color: #4d433a; }
+
+footer {
+  grid-column: 1 / -1;
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .page, header { grid-template-columns: 1fr; }
+  .page { padding-top: 40px; }
+  header { gap: 28px; }
+  .polaroid { justify-self: start; width: 170px; grid-row: 1; margin-left: 8px; }
+  aside { margin-top: 40px; }
+}

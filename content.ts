@@ -34,6 +34,7 @@ export type Copy = {
   role: string;
   photo: { caption: string; back: string; hint: string };
   pen: { on: string; off: string; clear: string };
+  darkMode: string;
   other: { label: string; href: string };
   tabs: { about: string; work: string; projects: string; tools: string };
   aboutTitle: string;
@@ -104,11 +105,12 @@ export const copy: Record<Locale, Copy> = {
     role: "Engenharia e análise de dados",
     photo: { caption: "Brasília, 2026", back: "Obrigado pela visita. Fico à disposição para conversar.", hint: "Virar a foto" },
     pen: { on: "Anotar na folha", off: "Guardar a caneta", clear: "Apagar" },
+    darkMode: "Modo escuro",
     other: { label: "English", href: "/en/" },
     tabs: { about: "Perfil", work: "Experiência", projects: "Projetos", tools: "Competências" },
     aboutTitle: "Perfil",
     intro: [
-      "Sou bacharel em Ciência da Computação pela Universidade Católica de Brasília, com vinte meses de experiência em dados no Banco do Brasil, na Diretoria Estratégica de Varejo.",
+      "Sou bacharel em Ciência da Computação pela Universidade Católica de Brasília, com 1 ano e 8 meses de experiência em dados no Banco do Brasil, na Diretoria Estratégica de Varejo.",
       "Meu foco é engenharia de dados: [[reunir informações de fontes diferentes, verificar se estão corretas e entregá-las prontas para análise]]. Também tenho experiência na etapa seguinte, com consultas, indicadores e painéis.",
       "Comecei em tecnologia pelo suporte técnico, no atendimento direto a quem usava os sistemas. Hoje estudo processamento distribuído com PySpark e busco uma posição júnior em engenharia ou análise de dados.",
     ],
@@ -316,11 +318,12 @@ export const copy: Record<Locale, Copy> = {
     role: "Data engineering and analytics",
     photo: { caption: "Brasília, 2026", back: "Thank you for visiting. I'd be glad to talk.", hint: "Flip the photo" },
     pen: { on: "Write on the page", off: "Put the pen away", clear: "Erase" },
+    darkMode: "Dark mode",
     other: { label: "Português", href: "/" },
     tabs: { about: "Profile", work: "Experience", projects: "Projects", tools: "Skills" },
     aboutTitle: "Profile",
     intro: [
-      "I hold a bachelor's degree in Computer Science from the Catholic University of Brasília and have twenty months of data experience at Banco do Brasil, one of the largest banks in Brazil, in its Retail Strategy division.",
+      "I hold a bachelor's degree in Computer Science from the Catholic University of Brasília and have 1 year and 8 months of data experience at Banco do Brasil, one of the largest banks in Brazil, in its Retail Strategy division.",
       "My focus is data engineering: [[bringing together information from different sources, checking that it is correct and delivering it ready for analysis]]. I also have experience with the next step: queries, metrics and dashboards.",
       "I started out in technical support, working directly with the people who used the systems. I am now studying distributed processing with PySpark and looking for a junior role in data engineering or analytics.",
     ],

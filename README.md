@@ -8,6 +8,7 @@ Feito com Next.js exportado como site estático, sem framework de CSS.
 - `app/games.tsx`: a validação de dados e a pergunta da cota parlamentar.
 - `app/doodle.tsx`: a caneta que anota na folha.
 - `app/art.tsx`: as ilustrações dos projetos.
+- `app/theme.ts`: a troca entre modo claro e escuro. As cores dos dois ficam no começo de `app/style.css`.
 - `app/style.css` e `app/fonts.ts`: estilo, animações e fontes (Fraunces e Kalam).
 
 ## Rodar

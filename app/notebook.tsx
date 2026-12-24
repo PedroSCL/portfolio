@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { copy, links, type Copy, type Locale } from "@/content";
 import { Chat, FixsiShot, Hand, Zaps } from "./art";
 import { DoodleLayer, type Stroke } from "./doodle";
 import { CeapGuess, FindTheRow } from "./games";
-import { toggleTheme } from "./theme";
+import { isDark, onThemeChange, toggleTheme } from "./theme";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const tabIds = ["perfil", "experiencia", "projetos", "competencias"] as const;
@@ -208,6 +208,16 @@ function ContactBar({ t }: { t: Copy["contact"] }) {
   );
 }
 
+function ThemeSwitch({ label }: { label: string }) {
+  const dark = useSyncExternalStore(onThemeChange, isDark, () => false);
+  const track = useRef<HTMLSpanElement>(null);
+  return (
+    <button type="button" role="switch" aria-checked={dark} className="hand switch" onClick={() => track.current && toggleTheme(track.current)}>
+      {label}<span className="track" ref={track} />
+    </button>
+  );
+}
+
 export function Notebook({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const [tab, setTab] = useState<TabId>("perfil");
@@ -295,9 +305,7 @@ export function Notebook({ locale }: { locale: Locale }) {
                 <button type="button" className="hand pen-button pen" onClick={() => setDoodles({ ...doodles, [tab]: [] })}>{t.pen.clear}</button>
               )}
               <button type="button" className="hand pen-button pen" aria-pressed={pen} onClick={() => setPen(!pen)}>{pen ? t.pen.off : t.pen.on}</button>
-              <button type="button" className="hand pen-button" onClick={(event) => toggleTheme(event.currentTarget)}>
-                <span className="when-light">{t.theme.dark}</span><span className="when-dark">{t.theme.light}</span>
-              </button>
+              <ThemeSwitch label={t.darkMode} />
               <a href={`${base}${t.other.href}`} hrefLang={locale === "pt" ? "en" : "pt-BR"}>{t.other.label}</a>
             </div>
           </div>

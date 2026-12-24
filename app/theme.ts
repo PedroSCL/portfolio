@@ -2,10 +2,21 @@
 export const themeScript =
   'try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}';
 
+export const isDark = () => document.documentElement.dataset.theme === "dark";
+
+// Avisa a página quando o modo muda, para a chave informar o estado certo aos leitores de tela.
+const listeners = new Set<() => void>();
+export function onThemeChange(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
 function applyOpposite() {
-  const root = document.documentElement;
-  const theme = root.dataset.theme === "dark" ? "light" : "dark";
-  root.dataset.theme = theme;
+  const theme = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  listeners.forEach((listener) => listener());
   try {
     localStorage.setItem("theme", theme);
   } catch {
@@ -13,7 +24,7 @@ function applyOpposite() {
   }
 }
 
-// As cores novas se abrem em círculo a partir do botão, onde o navegador permite.
+// As cores novas se abrem em círculo a partir da chave, onde o navegador permite.
 export function toggleTheme(button: HTMLElement) {
   if (!document.startViewTransition) return applyOpposite();
   const box = button.getBoundingClientRect();

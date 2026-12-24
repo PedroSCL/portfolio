@@ -264,10 +264,16 @@ h1 {
 .pen-button:hover { transform: rotate(-1.5deg); }
 .pen-button[aria-pressed="true"] { background: var(--highlight); padding: 2px 8px; text-decoration: none; }
 
-.when-dark, [data-theme="dark"] .when-light { display: none; }
-[data-theme="dark"] .when-dark { display: inline; }
+/* chave do modo escuro: a posição segue o data-theme, que já vem certo antes de a página aparecer */
+.switch { display: flex; align-items: center; gap: 9px; align-self: center; padding: 0; border: 0; background: none; font-size: 18px; line-height: 1.3; color: var(--accent); }
+.track { position: relative; width: 48px; height: 29px; border-radius: 29px; background: #ddd3c7; transition: background .3s; }
+.track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 25px; height: 25px; border-radius: 25px; background: #fff; box-shadow: 0 3px 7px rgb(0 0 0 / .18), 0 1px 1px rgb(0 0 0 / .12); transition: transform .35s cubic-bezier(.3, 1.2, .5, 1), width .2s; }
+.switch:active .track::after { width: 30px; }
+[data-theme="dark"] .track { background: var(--orange); }
+[data-theme="dark"] .track::after { transform: translateX(19px); }
+[data-theme="dark"] .switch:active .track::after { transform: translateX(14px); }
 
-/* a troca de modo abre em círculo (app/theme.ts) */
+/* a troca de modo abre em círculo a partir da chave (app/theme.ts) */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* ---------- folha ---------- */

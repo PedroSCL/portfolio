@@ -82,15 +82,18 @@ function Work({ t }: { t: Copy }) {
       <div className="timeline">
         <Entry {...t.bank}>
           <p>{t.bank.text}</p>
-          <h4>{t.bank.flowTitle}</h4>
-          <ol className="flow">
-            {t.bank.flow.map((step, i) => (
-              <li key={step} style={{ "--i": i } as CSSProperties}><span className="hand">{i + 1}</span>{step}</li>
-            ))}
-          </ol>
-          <p>{t.bank.result}</p>
           <h4>{t.bank.restTitle}</h4>
           <ul className="ticks">{t.bank.rest.map((item) => <li key={item}>{item}</li>)}</ul>
+          <section className="highlight">
+            <h4>{t.bank.flowTitle}</h4>
+            <p>{t.bank.flowIntro}</p>
+            <ol className="flow">
+              {t.bank.flow.map((step, i) => (
+                <li key={step} style={{ "--i": i } as CSSProperties}><span className="hand">{i + 1}</span>{step}</li>
+              ))}
+            </ol>
+            <p><Highlighted text={t.bank.result} /></p>
+          </section>
         </Entry>
         <Entry {...t.job}><p>{t.job.text}</p></Entry>
       </div>

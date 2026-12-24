@@ -47,11 +47,13 @@ export type Copy = {
     place: string;
     dates: string;
     text: string;
-    flowTitle: string;
-    flow: string[];
-    result: string;
     restTitle: string;
     rest: string[];
+    // Projeto de destaque, mostrado depois das atividades.
+    flowTitle: string;
+    flowIntro: string;
+    flow: string[];
+    result: string;
   };
   job: { role: string; place: string; dates: string; text: string };
   educationTitle: string;
@@ -109,7 +111,7 @@ export const copy: Record<Locale, Copy> = {
     tabs: { about: "Perfil", work: "Experiência", projects: "Projetos", tools: "Competências" },
     aboutTitle: "Perfil",
     intro: [
-      "Sou bacharel em Ciência da Computação pela Universidade Católica de Brasília, com experiência em dados no setor bancário.",
+      "Sou bacharel em Ciência da Computação pela Universidade Católica de Brasília, com vinte meses de experiência em dados no Banco do Brasil, na Diretoria Estratégica de Varejo.",
       "Meu foco é engenharia de dados: [[reunir informações de fontes diferentes, verificar se estão corretas e entregá-las prontas para análise]]. Também tenho experiência na etapa seguinte, com consultas, indicadores e painéis.",
       "Comecei em tecnologia pelo suporte técnico, no atendimento direto a quem usava os sistemas. Hoje estudo processamento distribuído com PySpark e busco uma posição júnior em engenharia ou análise de dados.",
     ],
@@ -126,21 +128,22 @@ export const copy: Record<Locale, Copy> = {
       place: "Banco do Brasil, Diretoria Estratégica de Varejo",
       dates: "abr 2025 a dez 2026",
       text: "Trabalhei com dados de crédito para pessoa física: ETL, consultas SQL, painéis e automação de processos.",
-      flowTitle: "Comunicação automática de convênios",
-      flow: [
-        "Um convênio obtém taxa ou prazo melhor",
-        "O processo identifica os clientes vinculados",
-        "Localiza a agência de cada cliente",
-        "Envia o e-mail ao gerente responsável",
-      ],
-      result: "Com os avisos, os contatos com clientes e o volume de crédito liberado aumentaram.",
-      restTitle: "Outras atividades",
+      restTitle: "Principais atividades",
       rest: [
         "Painéis em Power BI para gestores, assessores e executivos, alguns disponíveis para toda a Diretoria de Varejo.",
         "ETL em SQL, Python e SAS Guide para integrar as fontes de crédito.",
         "Automação de tarefas manuais, que passaram de minutos para segundos.",
         "Documentação da origem e das regras de cada indicador.",
       ],
+      flowTitle: "Projeto de destaque: mensageria automática de convênios",
+      flowIntro: "Quando um convênio obtinha uma condição melhor, o gerente de cada cliente precisava saber. Desenvolvi o processo que faz esse aviso automaticamente.",
+      flow: [
+        "Um convênio obtém taxa ou prazo melhor",
+        "O processo identifica os clientes vinculados",
+        "Localiza a agência de cada cliente",
+        "Envia o e-mail ao gerente responsável",
+      ],
+      result: "O projeto teve impacto direto nos resultados do banco: [[aumentaram os contatos com clientes e o volume de crédito liberado]].",
     },
     job: {
       role: "Jovem aprendiz, suporte de TI",
@@ -321,7 +324,7 @@ export const copy: Record<Locale, Copy> = {
     tabs: { about: "Profile", work: "Experience", projects: "Projects", tools: "Skills" },
     aboutTitle: "Profile",
     intro: [
-      "I hold a bachelor's degree in Computer Science from the Catholic University of Brasília and have worked with data in the banking sector.",
+      "I hold a bachelor's degree in Computer Science from the Catholic University of Brasília and have twenty months of data experience at Banco do Brasil, one of the largest banks in Brazil, in its Retail Strategy division.",
       "My focus is data engineering: [[bringing together information from different sources, checking that it is correct and delivering it ready for analysis]]. I also have experience with the next step: queries, metrics and dashboards.",
       "I started out in technical support, working directly with the people who used the systems. I am now studying distributed processing with PySpark and looking for a junior role in data engineering or analytics.",
     ],
@@ -338,21 +341,22 @@ export const copy: Record<Locale, Copy> = {
       place: "Banco do Brasil, Retail Strategy division",
       dates: "Apr 2025 to Dec 2026",
       text: "I worked with consumer credit data: ETL, SQL queries, dashboards and process automation.",
-      flowTitle: "Automated partner notifications",
-      flow: [
-        "A partner organisation gets a better rate or term",
-        "The process identifies its customers",
-        "It looks up each customer's branch",
-        "It emails the manager in charge",
-      ],
-      result: "With the notifications, both customer contacts and the volume of credit granted increased.",
-      restTitle: "Other work",
+      restTitle: "Main activities",
       rest: [
         "Power BI dashboards for managers, advisors and executives, some available to the whole Retail division.",
         "ETL in SQL, Python and SAS Guide to integrate the credit sources.",
         "Automation of manual tasks, cut from minutes to seconds.",
         "Documentation of the source and rules behind each metric.",
       ],
+      flowTitle: "Featured project: automated partner messaging",
+      flowIntro: "When a partner organisation got better terms, each customer's manager needed to know. I built the process that sends this notice automatically.",
+      flow: [
+        "A partner organisation gets a better rate or term",
+        "The process identifies its customers",
+        "It looks up each customer's branch",
+        "It emails the manager in charge",
+      ],
+      result: "The project had a direct impact on the bank's results: [[customer contacts and the volume of credit granted both increased]].",
     },
     job: {
       role: "IT support apprentice",

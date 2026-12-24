@@ -349,7 +349,7 @@ h4 { font-size: 18px; font-weight: 600; }
   line-height: 1.5;
 }
 
-.game::before, .guess::before {
+.game::before, .guess::before, .highlight::before {
   content: "";
   position: absolute;
   top: -11px;
@@ -420,6 +420,10 @@ h4 { font-size: 18px; font-weight: 600; }
 .dates { font-family: var(--font-hand), cursive; font-size: 17px; line-height: 1.4; color: #c2470a; padding-top: 3px; }
 .place { color: var(--soft); font-style: italic; font-size: 17px; margin-bottom: 6px; }
 .entry h4 { margin-top: 14px; }
+
+/* projeto de destaque: um papel colado na folha */
+.highlight { position: relative; margin-top: 34px; padding: 24px 24px 20px; background: #fff; box-shadow: var(--shadow); line-height: 1.5; }
+.entry .highlight h4 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; }
 
 .flow { list-style: none; padding: 0; margin: 18px 0 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
 
@@ -608,7 +612,7 @@ h4 { font-size: 18px; font-weight: 600; }
   .sheet { padding: 26px 16px 30px 38px; background-position: -18px 0, 0 20px, 0 0; }
   .sheet::before { left: 6px; }
   .cards, .card.open:not(.featured) { grid-template-columns: 1fr; }
-  .game { padding: 20px 14px 14px; }
+  .game, .highlight { padding: 20px 14px 14px; }
   .tables { gap: 16px; font-size: 16px; }
   .tables td, .tables th, .pick-head, .pickable button { padding-inline: 3px; }
   .guess { padding: 20px 14px 12px; }

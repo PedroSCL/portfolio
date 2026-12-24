@@ -34,6 +34,7 @@ export type Copy = {
   role: string;
   photo: { caption: string; back: string; hint: string };
   pen: { on: string; off: string; clear: string };
+  theme: { dark: string; light: string };
   other: { label: string; href: string };
   tabs: { about: string; work: string; projects: string; tools: string };
   aboutTitle: string;
@@ -104,6 +105,7 @@ export const copy: Record<Locale, Copy> = {
     role: "Engenharia e análise de dados",
     photo: { caption: "Brasília, 2026", back: "Obrigado pela visita. Fico à disposição para conversar.", hint: "Virar a foto" },
     pen: { on: "Anotar na folha", off: "Guardar a caneta", clear: "Apagar" },
+    theme: { dark: "Modo escuro", light: "Modo claro" },
     other: { label: "English", href: "/en/" },
     tabs: { about: "Perfil", work: "Experiência", projects: "Projetos", tools: "Competências" },
     aboutTitle: "Perfil",
@@ -316,6 +318,7 @@ export const copy: Record<Locale, Copy> = {
     role: "Data engineering and analytics",
     photo: { caption: "Brasília, 2026", back: "Thank you for visiting. I'd be glad to talk.", hint: "Flip the photo" },
     pen: { on: "Write on the page", off: "Put the pen away", clear: "Erase" },
+    theme: { dark: "Dark mode", light: "Light mode" },
     other: { label: "Português", href: "/" },
     tabs: { about: "Profile", work: "Experience", projects: "Projects", tools: "Skills" },
     aboutTitle: "Profile",

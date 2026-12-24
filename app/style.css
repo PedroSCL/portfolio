@@ -190,6 +190,12 @@ h1 {
   display: block;
 }
 
+/* Cada lado some quando está de costas. Só o backface-visibility não basta: ao trocar
+   de tema, alguns navegadores de celular o ignoram e mostram o verso espelhado. */
+.front, .back { transition: visibility 0s .1s; }
+.back, .flipped .front { visibility: hidden; }
+.flipped .back { visibility: visible; }
+
 .polaroid-face img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
 
 .caption {

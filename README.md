@@ -6,7 +6,7 @@ Site pessoal com minha experiência, meus projetos e minhas competências em eng
 
 | Modo claro | Modo escuro |
 | --- | --- |
-| ![Aba Perfil no modo claro, com foto, apresentação e barra de contato](docs/claro.webp) | ![Aba Projetos no modo escuro, com o gráfico de gastos da cota parlamentar](docs/escuro.webp) |
+| ![Aba Perfil no modo claro, com foto e apresentação](docs/claro.webp) | ![Aba Projetos no modo escuro, com o gráfico de gastos da cota parlamentar](docs/escuro.webp) |
 
 ## O que há no site
 
@@ -15,7 +15,7 @@ Site pessoal com minha experiência, meus projetos e minhas competências em eng
 - **Validação de dados:** duas tabelas lado a lado e uma linha errada para encontrar.
 - **Anotar na folha:** uma caneta para desenhar por cima do caderno.
 - **Modo escuro:** o site abre no claro e lembra a escolha do visitante.
-- **Contato sempre visível:** e-mail, LinkedIn, GitHub e currículo no rodapé.
+- **Contato no rodapé:** e-mail, LinkedIn, GitHub e currículo.
 
 ## Tecnologias
 

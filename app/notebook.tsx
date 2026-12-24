@@ -207,12 +207,6 @@ function ContactBar({ t }: { t: Copy["contact"] }) {
   );
 }
 
-// Quem reduz movimento no sistema vê o site parado, mas pode ligar as animações só aqui.
-function turnMotionOn() {
-  document.documentElement.dataset.motion = "on";
-  localStorage.setItem("motion", "on");
-}
-
 export function Notebook({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const [tab, setTab] = useState<TabId>("perfil");
@@ -220,10 +214,6 @@ export function Notebook({ locale }: { locale: Locale }) {
   const [pen, setPen] = useState(false);
   const [doodles, setDoodles] = useState<Partial<Record<TabId, Stroke[]>>>({});
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  useEffect(() => {
-    if (localStorage.getItem("motion") === "on") turnMotionOn();
-  }, []);
 
   // Abre a aba indicada no endereço (#projetos, por exemplo).
   useEffect(() => {
@@ -300,7 +290,6 @@ export function Notebook({ locale }: { locale: Locale }) {
               ))}
             </div>
             <div className="side-tools">
-              <button type="button" className="hand pen-button motion-button" onClick={turnMotionOn}>{t.motionOn}</button>
               {strokes.length > 0 && (
                 <button type="button" className="hand pen-button pen" onClick={() => setDoodles({ ...doodles, [tab]: [] })}>{t.pen.clear}</button>
               )}

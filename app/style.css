@@ -629,12 +629,3 @@ h4 { font-size: 18px; font-weight: 600; }
   .flow { grid-template-columns: 1fr; gap: 26px; }
   .flow li:not(:last-child)::after { display: block; top: calc(100% + 6px); left: 40%; margin: 0; transform: rotate(90deg); }
 }
-
-.motion-button { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="on"]) .motion-button { display: block; }
-  html:not([data-motion="on"]) *,
-  html:not([data-motion="on"]) *::before,
-  html:not([data-motion="on"]) *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}

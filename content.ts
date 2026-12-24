@@ -35,8 +35,6 @@ export type Copy = {
   photo: { caption: string; back: string; hint: string };
   pen: { on: string; off: string; clear: string };
   other: { label: string; href: string };
-  // Só aparece para quem desligou os efeitos de animação no sistema.
-  motionOn: string;
   tabs: { about: string; work: string; projects: string; tools: string };
   aboutTitle: string;
   intro: string[];
@@ -107,7 +105,6 @@ export const copy: Record<Locale, Copy> = {
     photo: { caption: "Brasília, 2026", back: "Obrigado pela visita. Fico à disposição para conversar.", hint: "Virar a foto" },
     pen: { on: "Anotar na folha", off: "Guardar a caneta", clear: "Apagar" },
     other: { label: "English", href: "/en/" },
-    motionOn: "Ativar animações",
     tabs: { about: "Perfil", work: "Experiência", projects: "Projetos", tools: "Competências" },
     aboutTitle: "Perfil",
     intro: [
@@ -320,7 +317,6 @@ export const copy: Record<Locale, Copy> = {
     photo: { caption: "Brasília, 2026", back: "Thank you for visiting. I'd be glad to talk.", hint: "Flip the photo" },
     pen: { on: "Write on the page", off: "Put the pen away", clear: "Erase" },
     other: { label: "Português", href: "/" },
-    motionOn: "Turn on animations",
     tabs: { about: "Profile", work: "Experience", projects: "Projects", tools: "Skills" },
     aboutTitle: "Profile",
     intro: [

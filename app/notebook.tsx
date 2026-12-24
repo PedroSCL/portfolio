@@ -309,7 +309,7 @@ export function Notebook({ locale }: { locale: Locale }) {
               </section>
             ))}
             <DoodleLayer active={pen} strokes={strokes} onStroke={(stroke) => setDoodles({ ...doodles, [tab]: [...strokes, stroke] })} />
-            {turns > 0 && <div className="leaf" key={turns} aria-hidden="true" />}
+            {turns > 0 && <div className="leaf" key={turns} aria-hidden="true" onAnimationEnd={(event) => { event.currentTarget.hidden = true; }} />}
           </div>
         </main>
       </div>

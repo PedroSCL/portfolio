@@ -2,7 +2,13 @@
 
 Meu site pessoal. Uma página só, em português (`/`) e inglês (`/en/`).
 
-Feito com Next.js exportado como site estático. Sem framework de CSS: o estilo inteiro está em `app/style.css` , as fontes (Fraunces e Kalam) em `app/fonts.ts` e a parte interativa (abas, cartões, polaroid) em `app/notebook.tsx`.
+Feito com Next.js exportado como site estático, sem framework de CSS.
+
+- `app/notebook.tsx`: o caderno (abas, polaroid, cartões, etiquetas, contato).
+- `app/games.tsx`: "Ache a linha errada" e o chute da cota parlamentar.
+- `app/doodle.tsx`: a caneta que rabisca a folha.
+- `app/art.tsx`: os desenhos dos cartões de projeto.
+- `app/style.css` e `app/fonts.ts`: estilo, animações e fontes (Fraunces e Kalam).
 
 ## Rodar
 
@@ -16,6 +22,7 @@ npm run dev
 ## Editar
 
 - Texto: `content.ts`. A página só lê esse arquivo.
+- Números da cota: `python scripts/cota_2024.py Ano-2024.csv.zip` refaz a conta com o arquivo da Câmara.
 - Foto: troque `public/img_portflolio.jpg`. O recorte do rosto fica em `next.config.ts`.
 - Currículo: troque `public/curriculo.pdf`.
 

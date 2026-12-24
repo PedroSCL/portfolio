@@ -4,10 +4,11 @@ Meu site pessoal. Uma página só, em português (`/`) e inglês (`/en/`).
 
 Feito com Next.js exportado como site estático, sem framework de CSS.
 
-- `app/notebook.tsx`: a página (abas, perfil, experiência, projetos, competências e barra de contato).
+- `app/notebook.tsx`: o caderno (abas, polaroid, perfil, experiência, projetos, competências e barra de contato).
 - `app/games.tsx`: a validação de dados e a pergunta da cota parlamentar.
+- `app/doodle.tsx`: a caneta que anota na folha.
 - `app/art.tsx`: as ilustrações dos projetos.
-- `app/style.css` e `app/fonts.ts`: estilo, animações e fontes (Source Serif 4 e Source Sans 3).
+- `app/style.css` e `app/fonts.ts`: estilo, animações e fontes (Fraunces e Kalam).
 
 ## Rodar
 

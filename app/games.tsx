@@ -19,8 +19,8 @@ export function FindTheRow({ t }: { t: Copy["game"] }) {
   return (
     <section className="game" aria-label={t.title}>
       <div className="game-top">
-        <h3>{t.title}</h3>
-        <span className="count">{round + 1}/{t.rounds.length}</span>
+        <h3 className="hand">{t.title}</h3>
+        <span className="hand count">{round + 1}/{t.rounds.length}</span>
       </div>
       <p>{t.intro}</p>
       <p className="ask">{ask}</p>
@@ -42,17 +42,22 @@ export function FindTheRow({ t }: { t: Copy["game"] }) {
               onClick={() => setPicked(i)}
             >
               <span>{id}</span><span>{value}</span>
+              {solved && i === wrong && (
+                <svg className="circled" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M20 8 C 70 -2, 160 0, 188 12 S 170 40, 95 37 S -4 30, 12 14 S 60 2, 110 4" />
+                </svg>
+              )}
             </button>
           ))}
         </div>
       </div>
       <div className="verdict" aria-live="polite">
         {picked === null && <p className="fine">{t.fake}</p>}
-        {picked !== null && !solved && <p className="strong" key={picked}>{t.miss}</p>}
+        {picked !== null && !solved && <p className="hand" key={picked}>{t.miss}</p>}
         {solved && (
           <>
             <p>{answer}</p>
-            <button type="button" className="action" onClick={advance}>{last ? t.again : t.next}</button>
+            <button type="button" className="hand pen-button" onClick={advance}>{last ? t.again : t.next} →</button>
           </>
         )}
       </div>
@@ -80,7 +85,7 @@ export function CeapGuess({ t }: { t: Copy["ceap"] }) {
       <div aria-live="polite">
         {guess !== null && (
           <>
-            <p className="reveal"><span className="strong">{guess === top?.option ? t.right : t.wrong}</span> {t.reveal}</p>
+            <p className="reveal"><span className="hand">{guess === top?.option ? t.right : t.wrong}</span> {t.reveal}</p>
             <p className="fine">{t.unit}</p>
             <ul className="bars">
               {t.bars.map((bar, i) => (

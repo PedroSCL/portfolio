@@ -1,5 +1,5 @@
 // Todo o texto do site fica aqui. Edite à vontade: a página só lê este arquivo.
-// Trechos entre [[ e ]] aparecem destacados em laranja claro.
+// Trechos entre [[ e ]] aparecem com marca-texto laranja.
 
 export const links = {
   email: "pedrohenrique9353@gmail.com",
@@ -29,8 +29,11 @@ export type Copy = {
   lang: string;
   title: string;
   description: string;
+  greeting: string;
   name: string;
   role: string;
+  photo: { caption: string; back: string; hint: string };
+  pen: { on: string; off: string; clear: string };
   other: { label: string; href: string };
   // Só aparece para quem desligou os efeitos de animação no sistema.
   motionOn: string;
@@ -96,8 +99,11 @@ export const copy: Record<Locale, Copy> = {
     title: "Pedro Henrique | Engenharia e análise de dados",
     description:
       "Pedro Henrique, bacharel em Ciência da Computação em Brasília, com experiência em dados no Banco do Brasil. Busca vaga júnior de engenharia ou análise de dados.",
+    greeting: "Olá, meu nome é",
     name: "Pedro Henrique",
     role: "Engenharia e análise de dados",
+    photo: { caption: "Brasília, 2026", back: "Obrigado pela visita. Fico à disposição para conversar.", hint: "Virar a foto" },
+    pen: { on: "Anotar na folha", off: "Guardar a caneta", clear: "Apagar" },
     other: { label: "English", href: "/en/" },
     motionOn: "Ativar animações",
     tabs: { about: "Perfil", work: "Experiência", projects: "Projetos", tools: "Competências" },
@@ -305,8 +311,11 @@ export const copy: Record<Locale, Copy> = {
     title: "Pedro Henrique | Data engineering and analytics",
     description:
       "Pedro Henrique, Computer Science graduate in Brasília, Brazil, with data experience at Banco do Brasil. Looking for a junior data engineering or analytics role.",
+    greeting: "Hello, my name is",
     name: "Pedro Henrique",
     role: "Data engineering and analytics",
+    photo: { caption: "Brasília, 2026", back: "Thank you for visiting. I'd be glad to talk.", hint: "Flip the photo" },
+    pen: { on: "Write on the page", off: "Put the pen away", clear: "Erase" },
     other: { label: "Português", href: "/" },
     motionOn: "Turn on animations",
     tabs: { about: "Profile", work: "Experience", projects: "Projects", tools: "Skills" },

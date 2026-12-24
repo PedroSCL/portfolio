@@ -1,12 +1,14 @@
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Fraunces, Kalam } from "next/font/google";
 
-export const serif = Source_Serif_4({
+export const serif = Fraunces({
   subsets: ["latin"],
   axes: ["opsz"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
 });
 
-export const sans = Source_Sans_3({
+export const hand = Kalam({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["400", "700"],
+  variable: "--font-hand",
 });

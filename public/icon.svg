@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A capa do caderno: lombada com furos e o P do título. As medidas seguem múltiplos de 4 para ficar nítido em 16 px. -->
+  <clipPath id="c"><rect width="64" height="64" rx="13"/></clipPath>
+  <g clip-path="url(#c)">
+    <path fill="#e8590c" d="M0 0h64v64H0z"/>
+    <path fill="#b8430a" d="M0 0h12v64H0z"/>
+    <g fill="#fffefb">
+      <circle cx="6" cy="14" r="2.6"/><circle cx="6" cy="26" r="2.6"/><circle cx="6" cy="38" r="2.6"/><circle cx="6" cy="50" r="2.6"/>
+      <path fill-rule="evenodd" d="M18 12h22c12 0 18 5.5 18 14s-6 14-18 14h-4v8h6v4H18v-4h6V16h-6zM36 16v20h3c5.5 0 7-4 7-10s-1.5-10-7-10z"/>
+    </g>
+  </g>
+</svg>

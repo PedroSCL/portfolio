@@ -10,9 +10,9 @@ export const links = {
 
 export type Locale = "pt" | "en";
 
-// "art" escolhe a ilustração do cartão: gráfico da cota, mão, print do Fixsi, conversa ou automações.
+// "art" escolhe a ilustração do cartão: gráfico da cota, mão, print do Fixsi ou conversa.
 type Project = {
-  art: "ceap" | "hand" | "fixsi" | "chat" | "zaps";
+  art: "ceap" | "hand" | "fixsi" | "chat";
   name: string;
   tagline: string;
   status?: string;
@@ -162,11 +162,12 @@ export const copy: Record<Locale, Copy> = {
       {
         art: "ceap",
         name: "Lakehouse da cota parlamentar",
-        status: "Em andamento",
+        status: "Concluído",
         tagline: "Gastos da cota dos deputados federais, a partir dos dados abertos da Câmara",
         text: [
-          "A Câmara publica um arquivo por ano com cada despesa paga pela cota. O de 2024 tem 232.926 linhas.",
-          "A camada bronze guarda os arquivos originais, separados por data de coleta, porque a Câmara atualiza todos eles diariamente. As camadas prata e ouro, em PySpark e Delta Lake, são as próximas etapas.",
+          "O pipeline organiza 888 mil despesas, que somam R$\u00a01 bilhão entre 2023 e 2026. A camada bronze guarda cada coleta original, a prata corrige e valida os dados, e a ouro resume os gastos por deputado, partido, estado, tipo de despesa e fornecedor.",
+          "Entre duas coletas, a Câmara inverteu o sinal do valor líquido na maior parte das linhas. Somado direto, o gasto de 2024 ficaria negativo. Como a bronze guarda todas as coletas, foi possível identificar a mudança e corrigi-la na prata.",
+          "Cada execução confere se alguma linha ou centavo se perdeu entre as camadas. O total também foi recalculado fora do Spark, com resultado idêntico.",
         ],
         stack: "Python, PySpark, Delta Lake, Databricks",
       },
@@ -207,26 +208,17 @@ export const copy: Record<Locale, Copy> = {
         ],
         stack: "TypeScript, PostgreSQL, Supabase, Docker",
       },
-      {
-        art: "zaps",
-        name: "Doce Ponto",
-        tagline: "Cinco automações para gestão de pedidos",
-        text: [
-          "Cada pedido entra por um formulário e aciona o registro, a produção, a entrega e as notificações. Projeto acadêmico, feito em dupla.",
-        ],
-        stack: "Zapier, Google Forms, Google Sheets",
-      },
     ],
     openCard: "Ver detalhes",
     closeCard: "Fechar",
     codeLink: "Ver código",
     demoLink: "Acessar o site",
     ceap: {
-      question: "Em 2024, os deputados usaram R$ 250 milhões da cota. Qual foi a maior despesa?",
+      question: "Em 2024, os deputados usaram R$ 254 milhões da cota. Qual foi a maior despesa?",
       options: ["Passagem aérea", "Combustível", "Aluguel de veículo", "Divulgação do mandato"],
       right: "Correto.",
       wrong: "Não foi essa.",
-      reveal: "A divulgação do mandato somou R$ 100 milhões, 40% do total.",
+      reveal: "A divulgação do mandato somou R$ 100 milhões, 39% do total.",
       unit: "Em milhões de reais",
       bars: [
         { label: "Divulgação do mandato", value: 100.1, option: 3 },
@@ -234,9 +226,9 @@ export const copy: Record<Locale, Copy> = {
         { label: "Passagem aérea", value: 42.0, option: 0 },
         { label: "Escritório de apoio", value: 32.5 },
         { label: "Combustível", value: 22.2, option: 1 },
-        { label: "Demais despesas", value: 11.3 },
+        { label: "Demais despesas", value: 15.0 },
       ],
-      source: "Valor líquido, já com estornos. Dados Abertos da Câmara, arquivo de 2024 obtido em 19/12/2026.",
+      source: "Valor líquido, já com estornos. Dados Abertos da Câmara, arquivo de 2024 obtido em 29/12/2026.",
     },
     toolsTitle: "Competências técnicas",
     toolsHint: "Selecione uma ferramenta para ver onde foi usada.",
@@ -254,21 +246,15 @@ export const copy: Record<Locale, Copy> = {
       {
         label: "Projetos",
         items: [
+          { name: "PySpark", where: "Limpeza, validação e agregação dos dados da cota parlamentar." },
+          { name: "Delta Lake", where: "Formato das tabelas do lakehouse, em três camadas." },
+          { name: "Databricks", where: "Plataforma em que o pipeline da cota foi executado." },
           { name: "PostgreSQL", where: "Banco de dados do Fixsi e do Veltis." },
           { name: "TypeScript", where: "Fixsi, Veltis e este site." },
           { name: "Next.js", where: "Interface web do Fixsi e este site." },
           { name: "Node.js", where: "API do Fixsi, com Fastify." },
           { name: "scikit-learn", where: "Treino e avaliação do modelo do Tradutor de Libras." },
           { name: "Docker", where: "Ambiente do Veltis." },
-          { name: "Zapier", where: "As cinco automações do Doce Ponto." },
-        ],
-      },
-      {
-        label: "Em estudo",
-        items: [
-          { name: "PySpark", where: "Limpeza e transformação dos dados da cota parlamentar." },
-          { name: "Delta Lake", where: "Formato das tabelas do lakehouse." },
-          { name: "Databricks", where: "Plataforma em que o lakehouse vai rodar." },
         ],
       },
     ],
@@ -377,11 +363,12 @@ export const copy: Record<Locale, Copy> = {
       {
         art: "ceap",
         name: "Parliamentary allowance lakehouse",
-        status: "In progress",
+        status: "Completed",
         tagline: "What Brazil's federal deputies spend, from the Chamber's open data",
         text: [
-          "The Chamber of Deputies publishes one file per year with every expense paid from the allowance. The 2024 file has 232,926 rows.",
-          "The bronze layer stores the original files, split by collection date, because the Chamber updates all of them daily. The silver and gold layers, in PySpark and Delta Lake, are the next steps.",
+          "The pipeline organises 888,000 expenses, worth R$\u00a01 billion between 2023 and 2026. The bronze layer stores every original download, silver corrects and validates the data, and gold summarises spending by deputy, party, state, expense type and supplier.",
+          "Between two downloads, the Chamber flipped the sign of the net amount in most rows. Added up as published, 2024 spending would be negative. Because bronze keeps every download, the change could be identified and corrected in silver.",
+          "Every run checks that no row or cent is lost between layers. The total was also recalculated outside Spark, with an identical result.",
         ],
         stack: "Python, PySpark, Delta Lake, Databricks",
       },
@@ -422,26 +409,17 @@ export const copy: Record<Locale, Copy> = {
         ],
         stack: "TypeScript, PostgreSQL, Supabase, Docker",
       },
-      {
-        art: "zaps",
-        name: "Doce Ponto",
-        tagline: "Five automations for order management",
-        text: [
-          "Each order comes in through a form and triggers logging, production, delivery and notifications. Academic project, built in a pair.",
-        ],
-        stack: "Zapier, Google Forms, Google Sheets",
-      },
     ],
     openCard: "View details",
     closeCard: "Close",
     codeLink: "View code",
     demoLink: "Visit the site",
     ceap: {
-      question: "In 2024, deputies used R$ 250 million of their allowance. What was the largest expense?",
+      question: "In 2024, deputies used R$ 254 million of their allowance. What was the largest expense?",
       options: ["Flights", "Fuel", "Vehicle rental", "Publicising their work"],
       right: "Correct.",
       wrong: "Not that one.",
-      reveal: "Publicising their work came to R$ 100 million, 40% of the total.",
+      reveal: "Publicising their work came to R$ 100 million, 39% of the total.",
       unit: "In millions of reais",
       bars: [
         { label: "Publicising their work", value: 100.1, option: 3 },
@@ -449,9 +427,9 @@ export const copy: Record<Locale, Copy> = {
         { label: "Flights", value: 42.0, option: 0 },
         { label: "Local office", value: 32.5 },
         { label: "Fuel", value: 22.2, option: 1 },
-        { label: "Other expenses", value: 11.3 },
+        { label: "Other expenses", value: 15.0 },
       ],
-      source: "Net amounts, refunds included. Chamber of Deputies open data, 2024 file retrieved on 19 Dec 2026.",
+      source: "Net amounts, refunds included. Chamber of Deputies open data, 2024 file retrieved on 29 Dec 2026.",
     },
     toolsTitle: "Technical skills",
     toolsHint: "Select a tool to see where it was used.",
@@ -469,21 +447,15 @@ export const copy: Record<Locale, Copy> = {
       {
         label: "Projects",
         items: [
+          { name: "PySpark", where: "Cleaning, validating and aggregating the parliamentary allowance data." },
+          { name: "Delta Lake", where: "Table format of the lakehouse, across three layers." },
+          { name: "Databricks", where: "Platform where the allowance pipeline was run." },
           { name: "PostgreSQL", where: "Database for Fixsi and Veltis." },
           { name: "TypeScript", where: "Fixsi, Veltis and this site." },
           { name: "Next.js", where: "Fixsi's web interface and this site." },
           { name: "Node.js", where: "Fixsi's API, with Fastify." },
           { name: "scikit-learn", where: "Training and evaluation of the Libras translator's model." },
           { name: "Docker", where: "The Veltis environment." },
-          { name: "Zapier", where: "Doce Ponto's five automations." },
-        ],
-      },
-      {
-        label: "Studying",
-        items: [
-          { name: "PySpark", where: "Cleaning and transforming the parliamentary allowance data." },
-          { name: "Delta Lake", where: "The table format of the lakehouse." },
-          { name: "Databricks", where: "The platform the lakehouse will run on." },
         ],
       },
     ],

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { copy, links, type Copy, type Locale } from "@/content";
-import { Chat, FixsiShot, Hand, Zaps } from "./art";
+import { Chat, FixsiShot, Hand } from "./art";
 import { DoodleLayer, type Stroke } from "./doodle";
 import { CeapGuess, FindTheRow } from "./games";
 import { isDark, onThemeChange, toggleTheme } from "./theme";
@@ -104,7 +104,7 @@ function Work({ t }: { t: Copy }) {
   );
 }
 
-const art = { hand: Hand, fixsi: FixsiShot, chat: Chat, zaps: Zaps };
+const art = { hand: Hand, fixsi: FixsiShot, chat: Chat };
 
 function ProjectCard({ project, t, index }: { project: Copy["projects"][number]; t: Copy; index: number }) {
   const featured = project.art === "ceap";

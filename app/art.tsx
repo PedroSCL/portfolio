@@ -34,17 +34,3 @@ export function Chat() {
     </span>
   );
 }
-
-export function Zaps() {
-  return (
-    <svg className="art zaps-art" viewBox="0 0 220 120" aria-hidden="true">
-      <path d="M24 60 C 40 14, 56 14, 68 34 S 96 100, 110 84 S 140 14, 154 34 S 182 100, 198 60" />
-      {[[24, 60], [68, 34], [110, 84], [154, 34], [198, 60]].map(([x, y], i) => (
-        <g key={x} style={{ animationDelay: `${i * 0.5}s` }}>
-          <rect x={x - 15} y={y - 15} width="30" height="30" rx="5" />
-          <text x={x} y={y + 6}>{i + 1}</text>
-        </g>
-      ))}
-    </svg>
-  );
-}

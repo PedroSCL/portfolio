@@ -24,7 +24,11 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     with archive.open(archive.namelist()[0]) as raw:
         for row in csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig"), delimiter=";"):
             group = next((name for key, name in GROUPS.items() if key in row["txtDescricao"]), "todo o resto")
-            totals[group] += float(row["vlrLiquido"].replace(",", ".") or 0)
+            # Em dez/2026 a Câmara inverteu o sinal de vlrLiquido. O de vlrDocumento continua certo
+            # e marca os estornos, então o tamanho vem de um e o sinal vem do outro.
+            value = abs(float(row["vlrLiquido"].replace(",", ".") or 0))
+            is_refund = float(row["vlrDocumento"].replace(",", ".") or 0) < 0
+            totals[group] += -value if is_refund else value
             rows += 1
 
 total = sum(totals.values())

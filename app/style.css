@@ -63,6 +63,8 @@
 
 
 body {
+  /* fitas e papéis tortos passam um pouco da borda em telas médias */
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font: 400 18px/1.65 var(--font-serif), Georgia, serif;
@@ -522,7 +524,9 @@ h4 { font-size: 18px; font-weight: 600; }
 
 /* ---------- cartões de projeto ---------- */
 
-.cards { display: grid; grid-auto-flow: dense; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; margin-top: 22px; line-height: 1.5; }
+.cards { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: start; margin-top: 22px; line-height: 1.5; }
+/* com um cartão aberto na largura toda, os outros dois dividem a linha */
+.cards:has(.open:not(.featured)) { grid-template-columns: 1fr 1fr; }
 
 .card {
   background: linear-gradient(var(--orange-3), var(--orange-3)) no-repeat 0 0 / 100% 3px var(--card);
@@ -568,13 +572,7 @@ h4 { font-size: 18px; font-weight: 600; }
 .chat-art i:last-child:not(:first-child) { width: 60%; }
 .chat-art > span:nth-child(3) { padding-block: 9px; gap: 5px; }
 
-.zaps-art { width: 100%; }
-.zaps-art path { fill: none; stroke: var(--orange); stroke-width: 2.2; stroke-dasharray: 6 6; animation: march 1.2s linear infinite; }
 @keyframes march { to { stroke-dashoffset: -12; } }
-.zaps-art g { transform-box: fill-box; transform-origin: center; animation: hop 3.5s infinite; }
-@keyframes hop { 0%, 12%, 100% { transform: none; } 6% { transform: translateY(-7px) rotate(-6deg); } }
-.zaps-art rect { fill: var(--postit); stroke: var(--ink); stroke-width: 2; }
-.zaps-art text { font: 700 17px var(--font-hand), cursive; text-anchor: middle; fill: var(--ink); }
 
 /* ---------- chute da cota ---------- */
 
@@ -692,7 +690,7 @@ h4 { font-size: 18px; font-weight: 600; }
   .tab { flex: 1 1 auto; padding: 9px 4px 14px; font-size: 16px; }
   .sheet { padding: 26px 16px 30px 38px; background-position: -18px 0, 0 20px, 0 0; }
   .sheet::before { left: 6px; }
-  .cards, .card.open:not(.featured) { grid-template-columns: 1fr; }
+  .cards, .cards:has(.open:not(.featured)), .card.open:not(.featured) { grid-template-columns: 1fr; }
   .game, .highlight { padding: 20px 14px 14px; }
   .tables { gap: 16px; font-size: 16px; }
   .tables td, .tables th, .pick-head, .pickable button { padding-inline: 3px; }

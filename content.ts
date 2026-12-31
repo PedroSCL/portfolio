@@ -131,7 +131,7 @@ export const copy: Record<Locale, Copy> = {
       rest: [
         "Painéis em Power BI para gestores, assessores e executivos, alguns disponíveis para toda a Diretoria de Varejo.",
         "ETL em SQL, Python e SAS Guide para integrar as fontes de crédito.",
-        "Automação de tarefas manuais, que passaram de minutos para segundos.",
+        "Automação de relatórios gerenciais, que passaram de horas para minutos.",
         "Documentação da origem e das regras de cada indicador.",
       ],
       flowTitle: "Projeto de destaque: mensageria automática de convênios",
@@ -332,7 +332,7 @@ export const copy: Record<Locale, Copy> = {
       rest: [
         "Power BI dashboards for managers, advisors and executives, some available to the whole Retail division.",
         "ETL in SQL, Python and SAS Guide to integrate the credit sources.",
-        "Automation of manual tasks, cut from minutes to seconds.",
+        "Automation of management reports, cut from hours to minutes.",
         "Documentation of the source and rules behind each metric.",
       ],
       flowTitle: "Featured project: automated partner messaging",
